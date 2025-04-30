@@ -5,6 +5,7 @@ import Register from "./pages/auth/register";
 import NotFound from "./pages/NotFound";
 import { Home } from "./pages/home";
 import { useAuth } from "./contexts/auth";
+import AuthHome from "./pages/auth-home";
 
 // Protected route component
 const ProtectedRoute = ({ children }) => {
@@ -34,8 +35,14 @@ const AppRoutes = () => {
   return (
     <Routes>
       {/* Public Routes */}
-      <Route path="/" element={<Home />} />
-
+      <Route
+        path="/"
+        element={
+          <PublicOnlyRoute>
+            <Home />
+          </PublicOnlyRoute>
+        }
+      />
       {/* Auth Routes - only accessible when not logged in */}
       <Route
         path="/login"
@@ -51,6 +58,15 @@ const AppRoutes = () => {
           <PublicOnlyRoute>
             <Register />
           </PublicOnlyRoute>
+        }
+      />
+      {/* Protected Routes - only accessible when logged in */}
+      <Route
+        path="/"
+        element={
+          <ProtectedRoute>
+            <AuthHome />
+          </ProtectedRoute>
         }
       />
 

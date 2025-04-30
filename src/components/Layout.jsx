@@ -1,12 +1,12 @@
 import React from "react";
-import Navbar from "./Navbar";
-import Footer from "./Footer";
+import { Footer } from "./Footer";
+import { Navbar } from "./Navbar";
 
 const Layout = ({ children }) => {
   return (
     <div className="app-container">
       <Navbar />
-      <main className="main-content">{children}</main>
+      <main className="main-content h-screen">{children}</main>
       <Footer />
     </div>
   );
