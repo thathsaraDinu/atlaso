@@ -1,6 +1,6 @@
 import React from "react";
 import { BrowserRouter as Router } from "react-router-dom";
-import Layout from "./components/layouts";
+import Layout from "./components/Layout";
 import AppRoutes from "./Routes";
 import { AuthProvider } from "./contexts/auth";
 
