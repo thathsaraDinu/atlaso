@@ -91,6 +91,29 @@ const CountriesService = {
   },
 
   /**
+   * Get countries by currency
+   * @param {string} currency - Currency code (e.g., 'USD', 'EUR')
+   * @param {Array} fields - Optional array of fields to include in response
+   * @returns {Promise} - Promise with countries using the currency
+   * */
+  getCountriesByCurrency: async (currency, fields = []) => {
+    try {
+      if (!currency) throw new Error("Currency is required");
+
+      let url = `/currency/${encodeURIComponent(currency)}`;
+
+      if (fields.length > 0) {
+        url += `?fields=${fields.join(",")}`;
+      }
+
+      const response = await api.get(url);
+      return response.data;
+    } catch (error) {
+      return handleApiError(error);
+    }
+  },
+
+  /**
    * Get country details by country code
    * @param {string} code - Country code (cca2, ccn3, cca3, or cioc)
    * @param {Array} fields - Optional array of fields to include in response

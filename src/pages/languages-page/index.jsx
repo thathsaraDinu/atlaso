@@ -1,6 +1,7 @@
 import CountryCardGrid from "@/components/CountryCardGrid";
 import { Badge } from "@/components/ui/badge";
 import CountriesService from "@/services/countriesService";
+import { Languages } from "lucide-react";
 import {
   LanguagesIcon,
   Search,
@@ -63,6 +64,9 @@ export default function LanguagesPage() {
       {/* Hero Section (unchanged) */}
       <div className="relative overflow-hidden h-[80vh] md:h-[60vh] grid place-items-center">
         <div className="absolute top-0 left-0 w-full h-full opacity-10">
+          <div className="absolute top-10 left-[10%] animate-pulse">
+            <Languages className="h-16 w-16 text-primary" />
+          </div>
           <div
             className="absolute top-20 right-[15%] animate-pulse"
             style={{ animationDelay: "1s" }}
@@ -84,7 +88,7 @@ export default function LanguagesPage() {
         </div>
         <div className="container mx-auto px-4 relative z-10">
           <div className="max-w-4xl mx-auto text-center">
-            <h1 className="text-5xl font-bold mb-5 leading-[1.1] bg-clip-text text-transparent bg-gradient-to-r from-blue-700 to-indigo-600 dark:from-blue-300 dark:to-teal-200">
+            <h1 className="text-5xl font-bold mb-5 leading-[1.1] sm:leading-[1.2] bg-clip-text text-transparent bg-gradient-to-r from-violet-700 to-purple-700 dark:from-violet-200 dark:to-purple-400">
               Language Explorer
             </h1>
 
@@ -94,20 +98,6 @@ export default function LanguagesPage() {
                 className="text-sm py-1 border-primary/30"
               >
                 <LanguagesIcon className="h-3.5 w-3.5 mr-1" />
-                ISO 639
-              </Badge>
-              <Badge
-                variant="outline"
-                className="text-sm py-1 border-primary/30"
-              >
-                <Book className="h-3.5 w-3.5 mr-1" />
-                Language Codes
-              </Badge>
-              <Badge
-                variant="outline"
-                className="text-sm py-1 border-primary/30"
-              >
-                <Globe className="h-3.5 w-3.5 mr-1" />
                 Global Languages
               </Badge>
             </div>
@@ -129,7 +119,7 @@ export default function LanguagesPage() {
       {/* Search Section */}
       <div className="max-w-2xl mx-auto px-4">
         <div>
-          <h2 className="text-2xl font-bold mb-5 text-center">
+          <h2 className="text-2xl font-semibold mb-5 text-center">
             Search by Language
           </h2>
         </div>
@@ -140,8 +130,6 @@ export default function LanguagesPage() {
             className="w-full py-3 md:py-4 px-6 pr-16 rounded-full 
             bg-white dark:bg-white/10 
             border border-blue-100 dark:border-white/20 
-            text-blue-900 dark:text-white 
-            placeholder-blue-400 dark:placeholder-blue-200/70 
             shadow-md dark:shadow-none
             focus:outline-none focus:ring-2 focus:ring-blue-400"
             placeholder="Search for a language..."

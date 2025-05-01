@@ -111,7 +111,10 @@ export function CountryList({ searchTerm }) {
   };
 
   return (
-    <div className="container mx-auto">
+    <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 1.2, duration: 0.8 }} className="container mx-auto">
       <div className="flex flex-col md:flex-row justify-between items-center mb-6 gap-4 ">
         <div className="text-sm text-muted-foreground">
           Showing{" "}
@@ -153,6 +156,6 @@ export function CountryList({ searchTerm }) {
         </div>
       </div>
       <CountryCardGrid countries={countries} loading={loading} />
-    </div>
+    </motion.div>
   );
 }
