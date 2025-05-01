@@ -133,7 +133,7 @@ export default function CountrySearchByCodes() {
 
         <div className="container mx-auto px-4 relative z-10">
           <div className="max-w-4xl mx-auto text-center">
-            <h1 className="text-5xl font-bold mb-5 leading-[1.1] bg-clip-text text-transparent bg-gradient-to-r from-blue-700 to-indigo-600 dark:from-blue-300 dark:to-teal-200">
+            <h1 className="text-5xl font-bold mb-5 leading-[1.1] sm:leading-[1.2] bg-clip-text text-transparent bg-gradient-to-r from-blue-700 to-indigo-600 dark:from-blue-200 dark:to-indigo-400 ">
               Country Code Explorer
             </h1>
 

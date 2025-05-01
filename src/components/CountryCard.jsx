@@ -1,18 +1,13 @@
 import { useMemo } from "react";
 import { motion } from "framer-motion";
 import { Heart, Users, MapPin } from "lucide-react";
-import {
-  Card,
-  CardContent,
-  CardHeader,
-} from "@/components/ui/card";
+import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { Badge } from "@/components/ui/badge";
 import { AspectRatio } from "@/components/ui/aspect-ratio";
 import { formatNumber, getCountryEmojiFlag, regionColors } from "@/lib/utils";
 
 export function CountryCard({ country, index }) {
-
   // Extract first capital city or N/A
   const capital = useMemo(() => {
     return country.capital && country.capital.length > 0
@@ -20,13 +15,12 @@ export function CountryCard({ country, index }) {
       : "N/A";
   }, [country]);
 
-
   return (
     <motion.div
       key={index}
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
+      viewport={{ once: true, amount: 0.2 }}
       transition={{ duration: 0.5, delay: 0.05 * index }}
       className="transition-transform duration-300 hover:-translate-y-1 h-full"
     >
