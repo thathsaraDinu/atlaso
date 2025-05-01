@@ -7,42 +7,24 @@ import { Home } from "./pages/home";
 import { useAuth } from "./contexts/auth";
 import AuthHome from "./pages/auth-home";
 
-// Protected route component
 const ProtectedRoute = ({ children }) => {
   const { currentUser, loading } = useAuth();
 
   if (loading) return <div>Loading...</div>;
-
-  if (!currentUser) {
-    return <Navigate to="/login" />;
-  }
-
-  return children;
+  return currentUser ? children : <Navigate to="/login" />;
 };
 
-// Public routes that redirect logged-in users
 const PublicOnlyRoute = ({ children }) => {
   const { currentUser } = useAuth();
-
-  if (currentUser) {
-    return <Navigate to="/" />;
-  }
-
-  return children;
+  return currentUser ? <Navigate to="/" /> : children;
 };
 
 const AppRoutes = () => {
   return (
     <Routes>
       {/* Public Routes */}
-      <Route
-        path="/"
-        element={
-          <PublicOnlyRoute>
-            <Home />
-          </PublicOnlyRoute>
-        }
-      />
+      <Route path="/" element={<Home />} />
+
       {/* Auth Routes - only accessible when not logged in */}
       <Route
         path="/login"
@@ -60,9 +42,10 @@ const AppRoutes = () => {
           </PublicOnlyRoute>
         }
       />
+
       {/* Protected Routes - only accessible when logged in */}
       <Route
-        path="/"
+        path="/something"
         element={
           <ProtectedRoute>
             <AuthHome />

@@ -23,7 +23,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
-import { useTheme } from "@/contexts/theme/ThemeProvider";
+import { useTheme } from "@/contexts/theme";
 
 export function Navbar() {
   const location = useLocation();
@@ -32,8 +32,6 @@ export function Navbar() {
   const { theme, setTheme } = useTheme();
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [searchValue, setSearchValue] = useState("");
-  const [isSearchExpanded, setIsSearchExpanded] = useState(false);
 
   const handleScroll = () => {
     const offset = window.scrollY;
@@ -60,14 +58,6 @@ export function Navbar() {
       console.error("Failed to log out", error);
     }
   };
-
-  // Reset search when navigating away from home
-  useEffect(() => {
-    if (location.pathname !== "/") {
-      setSearchValue("");
-      setIsSearchExpanded(false);
-    }
-  }, [location.pathname]);
 
   const commonNavItems = [
     { path: "/", label: "Home", icon: <Home className="h-4 w-4 mr-2" /> },
@@ -124,7 +114,7 @@ export function Navbar() {
         ${
           isActive(item.path)
             ? "text-primary"
-            : "text-foreground/50 hover:text-foreground"
+            : "text-primary/60 hover:text-primary"
         }`}
             >
               {item.label}
@@ -141,37 +131,12 @@ export function Navbar() {
 
         {/* Search and Theme Controls */}
         <div className="flex items-center gap-2">
-          {currentUser && location.pathname === "/" && (
-            <div
-              className={`relative transition-all duration-300 ${
-                isSearchExpanded ? "w-64" : "w-10"
-              }`}
-            >
-              <form onSubmit={(e) => e.preventDefault()}>
-                <Input
-                  className={`rounded-full bg-muted pr-8 transition-all duration-300 ${
-                    isSearchExpanded
-                      ? "w-full pl-4 opacity-100"
-                      : "w-10 opacity-0 pl-10"
-                  }`}
-                  placeholder="Search..."
-                  value={searchValue}
-                  onChange={(e) => setSearchValue(e.target.value)}
-                />
-                <Button
-                  type="button"
-                  size="icon"
-                  variant="ghost"
-                  className="absolute right-0 top-0"
-                  onClick={() => setIsSearchExpanded(!isSearchExpanded)}
-                >
-                  <Search className="h-4 w-4" />
-                </Button>
-              </form>
-            </div>
-          )}
-
-          <Button variant="ghost" size="icon" onClick={toggleTheme}>
+          <Button
+            variant="ghost"
+            className={`cursor-pointer`}
+            size="icon"
+            onClick={toggleTheme}
+          >
             {theme === "light" ? (
               <Moon className="h-5 w-5" />
             ) : (
@@ -182,7 +147,11 @@ export function Navbar() {
           {currentUser && (
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button variant="ghost" size="sm" className="hidden md:flex">
+                <Button
+                  variant="ghost"
+                  size="md"
+                  className="hidden md:flex text-base p-2"
+                >
                   <User className="h-4 w-4 mr-2" />
                   {currentUser.email
                     ? currentUser.email.split("@")[0]
@@ -227,7 +196,7 @@ export function Navbar() {
                     <Link
                       key={item.path}
                       to={item.path}
-                      className={`inline-flex items-center px-3 py-2 rounded-md text-sm font-medium transition-colors ${
+                      className={`inline-flex items-center px-3 py-2 rounded-md text-base font-medium transition-colors ${
                         isActive(item.path)
                           ? "bg-primary-foreground text-primary"
                           : "text-muted-foreground hover:bg-muted hover:text-foreground"
@@ -240,7 +209,7 @@ export function Navbar() {
                   ))}
                   {currentUser && (
                     <button
-                      className="inline-flex items-center px-3 py-2 rounded-md text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground"
+                      className="inline-flex items-center px-3 py-2 rounded-md text-base font-medium text-muted-foreground hover:bg-muted hover:text-foreground"
                       onClick={handleLogout}
                     >
                       <LogOut className="h-4 w-4 mr-2" />
