@@ -1,14 +1,70 @@
-# React + Vite
+# 🌍 RestCountries Explorer
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A **React + Vite** application to explore country data using the [REST Countries API](https://restcountries.com). Features powerful filters, sleek UI components, and Firebase authentication.
 
-Currently, two official plugins are available:
+## ✨ Features
+- 🔍 Search countries by name, region, language, or currency
+- 🌐 View detailed country information (flag, capital, population, area, etc.)
+- 🔄 Filter by regions, languages, and more
+- 🔐 Firebase Authentication (Login / Signup)
+- 💻 Fully responsive and animated UI
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## 🚀 Tech Stack
+- **React** (with **Vite**)
+- **TypeScript**
+- **Firebase Auth**
+- **ShadCN UI**
+- **Tailwind CSS**
+- **Lucide React** (icons)
+- **Framer Motion**
+- **Axios**
+- **REST Countries API**
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## 📦 Installation
 
-[![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/mNaxAqQD)
+### 1️⃣ Clone the Repository
+```bash
+git clone https://github.com/SE1020-IT2070-OOP-DSA-25/af-2-thathsaraDinu.git
+cd af-2-thathsaraDinu
+```
+
+### 2️⃣ Install Dependencies
+```bash
+npm install  # or pnpm install
+```
+
+### 3️⃣ Set Up Environment Variables
+Create a `.env` file in the root directory and add your Firebase configuration:
+
+```env
+VITE_FIREBASE_API_KEY=your_api_key
+VITE_FIREBASE_AUTH_DOMAIN=your_auth_domain
+VITE_FIREBASE_PROJECT_ID=your_project_id
+VITE_FIREBASE_STORAGE_BUCKET=your_storage_bucket
+VITE_FIREBASE_MESSAGING_SENDER_ID=your_sender_id
+VITE_FIREBASE_APP_ID=your_app_id
+```
+
+### 4️⃣ Start the Development Server
+```bash
+npm run dev  # or pnpm run dev
+```
+Then open **[http://localhost:5173](http://localhost:5173)** in your browser.
+
+---
+
+## 🛠 API Services
+
+| Method | Description |
+|--------|-------------|
+| `getAllCountries(fields?)` | Fetch all countries (optionally select fields) |
+| `getCountriesByName(name, fullText?, fields?)` | Search countries by name |
+| `getCountriesByRegion(region, fields?)` | Filter by region |
+| `getCountriesByCurrency(currency, fields?)` | Filter by currency |
+| `getCountriesByCodes(codes, fields?)` | Get multiple countries by code |
+| `getCountriesByLanguage(language, fields?)` | Filter by language |
+
+All service calls handle API errors gracefully and use Axios for HTTP requests.
+
