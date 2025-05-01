@@ -24,6 +24,9 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { useTheme } from "@/contexts/theme";
+import { Coins } from "lucide-react";
+import { Languages } from "lucide-react";
+import { Code } from "lucide-react";
 
 export function Navbar() {
   const location = useLocation();
@@ -72,13 +75,18 @@ export function Navbar() {
     {
       path: "/codes",
       label: "Codes",
-      icon: <Search className="h-4 w-4 mr-2" />,  
+      icon: <Code className="h-4 w-4 mr-2" />,  
     },
     {
       path: "/languages",  
       label: "Languages",
-      icon: <Search className="h-4 w-4 mr-2" />,
+      icon: <Languages className="h-4 w-4 mr-2" />,
     },
+    {
+      path: "/currencies",
+      label: "Currencies",
+      icon: <Coins className="h-4 w-4 mr-2" />,
+    }
   ];
 
   const guestNavItems = [

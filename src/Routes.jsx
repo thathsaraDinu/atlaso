@@ -9,6 +9,7 @@ import AuthHome from "./pages/auth-home";
 import FilterPage from "./pages/filter-page";
 import CountrySearchByCodes from "./pages/codes";
 import LanguagesPage from "./pages/languages-page";
+import CurrencyPage from "./pages/currency-page";
 
 const ProtectedRoute = ({ children }) => {
   const { currentUser, loading } = useAuth();
@@ -69,6 +70,15 @@ const AppRoutes = () => {
         element={
           <ProtectedRoute>
             <LanguagesPage />
+          </ProtectedRoute>
+        }
+      />
+
+      <Route
+        path="/currencies"
+        element={
+          <ProtectedRoute>
+            <CurrencyPage />
           </ProtectedRoute>
         }
       />
