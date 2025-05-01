@@ -9,7 +9,6 @@ import {
   Book,
 } from "lucide-react";
 import { useState } from "react";
-import { toast } from "sonner";
 
 export default function LanguagesPage() {
   const [searchState, setSearchState] = useState({
@@ -35,15 +34,20 @@ export default function LanguagesPage() {
         searchQuery: query,
       }));
     } catch (error) {
-      toast.error(
-        "Error fetching countries: " + error.message || "Unknown error"
-      );
-      setSearchState((prev) => ({
-        ...prev,
-        error: "Failed to fetch countries. Please try again.",
-        loading: false,
-      }));
-      console.error("Search error:", error);
+      if (error === "Not Found") {
+        setSearchState((prev) => ({
+          ...prev,
+          countries: [],
+          loading: false,
+          searchQuery: query,
+        }));
+      } else {
+        setSearchState((prev) => ({
+          ...prev,
+          error: "Error fetching countries: " + error,
+          loading: false,
+        }));
+      }
     }
   };
 
@@ -55,9 +59,9 @@ export default function LanguagesPage() {
   };
 
   return (
-    <div className="space-y-6 md:space-y-12">
+    <div className="space-y-6 md:space-y-12 my-12">
       {/* Hero Section (unchanged) */}
-      <div className="relative overflow-hidden  -m-4 mb-6  h-[80vh] md:h-[60vh] grid place-items-center">
+      <div className="relative overflow-hidden h-[80vh] md:h-[60vh] grid place-items-center">
         <div className="absolute top-0 left-0 w-full h-full opacity-10">
           <div
             className="absolute top-20 right-[15%] animate-pulse"
@@ -80,7 +84,7 @@ export default function LanguagesPage() {
         </div>
         <div className="container mx-auto px-4 relative z-10">
           <div className="max-w-4xl mx-auto text-center">
-            <h1 className="text-5xl font-bold mb-4 leading-[2] bg-clip-text text-transparent bg-gradient-to-r from-blue-700 to-indigo-600 dark:from-blue-300 dark:to-teal-200">
+            <h1 className="text-5xl font-bold mb-5 leading-[1.1] bg-clip-text text-transparent bg-gradient-to-r from-blue-700 to-indigo-600 dark:from-blue-300 dark:to-teal-200">
               Language Explorer
             </h1>
 
@@ -124,6 +128,11 @@ export default function LanguagesPage() {
 
       {/* Search Section */}
       <div className="max-w-2xl mx-auto px-4">
+        <div>
+          <h2 className="text-2xl font-bold mb-5 text-center">
+            Search by Language
+          </h2>
+        </div>
         <form onSubmit={handleSubmit} className="relative">
           <input
             type="text"
@@ -151,6 +160,8 @@ export default function LanguagesPage() {
       <CountryCardGrid
         countries={searchState.countries}
         loading={searchState.loading}
+        error={searchState.error}
+        searchTerm={searchState.searchQuery}
       />
     </div>
   );

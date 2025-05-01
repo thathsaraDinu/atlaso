@@ -39,7 +39,7 @@ export default function CountryCardGrid({
       <div className="flex flex-col items-center justify-center py-16 text-center container mx-auto">
         <h2 className="text-2xl font-bold">Error</h2>
         <p className="text-muted-foreground mt-2">
-          {"Something went wrong. Please try again."}
+          {error || "Something went wrong. Please try again later."}
         </p>
       </div>
     );

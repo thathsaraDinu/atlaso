@@ -52,6 +52,7 @@ export default function CountrySearchByCodes() {
 
   const removeCountryCode = (codeToRemove) => {
     const newCodes = countryCodes.filter((code) => code !== codeToRemove);
+    setError(null);
     setCountryCodes(newCodes);
     if (newCodes.length > 0) {
       searchCountries(newCodes);
@@ -86,8 +87,11 @@ export default function CountrySearchByCodes() {
         setCountries(Array.isArray(result) ? result : []);
       }
     } catch (err) {
-      setError("Failed to fetch countries: " + err.message);
-      setCountries([]);
+      if (err === "Not Found" || err === "Bad Request") {
+        setCountries([]);
+      } else {
+        setError("Error fetching countries: " + err);
+      }
     } finally {
       setLoading(false);
     }
@@ -100,9 +104,9 @@ export default function CountrySearchByCodes() {
   };
 
   return (
-    <div className="space-y-6 md:space-y-12">
+    <div className="space-y-6 md:space-y-12 my-12">
       {/* Creative Header Section */}
-      <div className="relative overflow-hidden  -m-4 mb-6  h-[80vh] md:h-[60vh] grid place-items-center">
+      <div className="relative overflow-hidden h-[80vh] md:h-[60vh] grid place-items-center">
         <div className="absolute top-0 left-0 w-full h-full opacity-10 ">
           <div className="absolute top-10 left-[10%] animate-pulse">
             <Globe className="h-16 w-16 text-primary" />
@@ -129,7 +133,7 @@ export default function CountrySearchByCodes() {
 
         <div className="container mx-auto px-4 relative z-10">
           <div className="max-w-4xl mx-auto text-center">
-            <h1 className="text-5xl font-bold mb-4 leading-[2] bg-clip-text text-transparent bg-gradient-to-r from-blue-700 to-indigo-600 dark:from-blue-300 dark:to-teal-200">
+            <h1 className="text-5xl font-bold mb-5 leading-[1.1] bg-clip-text text-transparent bg-gradient-to-r from-blue-700 to-indigo-600 dark:from-blue-300 dark:to-teal-200">
               Country Code Explorer
             </h1>
 
@@ -171,7 +175,7 @@ export default function CountrySearchByCodes() {
         </div>
       </div>
 
-      <div className="container mx-auto py-8 px-4">
+      <div className="container mx-auto px-4">
         {/* Quick search section moved below header */}
         <div className="bg-card border rounded-lg p-4 mb-8">
           <h2 className="font-medium mb-2 flex items-center">
