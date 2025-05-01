@@ -1,12 +1,62 @@
+import CountryCardGrid from "@/components/CountryCardGrid";
 import { Badge } from "@/components/ui/badge";
-import { LanguagesIcon } from "lucide-react";
-import { MessageSquare } from "lucide-react";
-import { Globe } from "lucide-react";
-import { Book } from "lucide-react";
+import CountriesService from "@/services/countriesService";
+import {
+  LanguagesIcon,
+  Search,
+  MessageSquare,
+  Globe,
+  Book,
+} from "lucide-react";
+import { useState } from "react";
+import { toast } from "sonner";
 
 export default function LanguagesPage() {
+  const [searchState, setSearchState] = useState({
+    countries: [],
+    loading: false,
+    error: null,
+    searchQuery: "",
+  });
+
+  const handleSearch = async (query) => {
+    if (!query.trim()) return;
+
+    setSearchState((prev) => ({ ...prev, loading: true, error: null }));
+
+    try {
+      const response = await CountriesService.getCountriesByLanguage(
+        query.toLowerCase()
+      );
+      setSearchState((prev) => ({
+        ...prev,
+        countries: response,
+        loading: false,
+        searchQuery: query,
+      }));
+    } catch (error) {
+      toast.error(
+        "Error fetching countries: " + error.message || "Unknown error"
+      );
+      setSearchState((prev) => ({
+        ...prev,
+        error: "Failed to fetch countries. Please try again.",
+        loading: false,
+      }));
+      console.error("Search error:", error);
+    }
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    const formData = new FormData(e.currentTarget);
+    const query = formData.get("searchInput").trim();
+    handleSearch(query);
+  };
+
   return (
     <div className="space-y-6 md:space-y-12">
+      {/* Hero Section (unchanged) */}
       <div className="relative overflow-hidden  -m-4 mb-6  h-[80vh] md:h-[60vh] grid place-items-center">
         <div className="absolute top-0 left-0 w-full h-full opacity-10">
           <div
@@ -71,6 +121,37 @@ export default function LanguagesPage() {
           </div>
         </div>
       </div>
+
+      {/* Search Section */}
+      <div className="max-w-2xl mx-auto px-4">
+        <form onSubmit={handleSubmit} className="relative">
+          <input
+            type="text"
+            name="searchInput"
+            className="w-full py-3 md:py-4 px-6 pr-16 rounded-full 
+            bg-white dark:bg-white/10 
+            border border-blue-100 dark:border-white/20 
+            text-blue-900 dark:text-white 
+            placeholder-blue-400 dark:placeholder-blue-200/70 
+            shadow-md dark:shadow-none
+            focus:outline-none focus:ring-2 focus:ring-blue-400"
+            placeholder="Search for a language..."
+            defaultValue={searchState.searchQuery}
+          />
+          <button
+            type="submit"
+            disabled={searchState.loading}
+            className="absolute right-3 top-1/2 -translate-y-1/2 p-2 bg-blue-600 hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-600 rounded-full transition-colors disabled:opacity-50"
+          >
+            <Search className="h-5 w-5 text-white" />
+          </button>
+        </form>
+      </div>
+
+      <CountryCardGrid
+        countries={searchState.countries}
+        loading={searchState.loading}
+      />
     </div>
   );
 }
