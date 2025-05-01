@@ -1,38 +1,62 @@
+import { useState, useEffect } from "react";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Label } from "@/components/ui/label";
+import {
+  Loader2,
+  Filter,
+  RefreshCw,
+  Globe,
+  Users,
+  MapPin,
+  Banknote,
+  BarChart4,
+} from "lucide-react";
+import CountriesService from "@/services/countriesService";
+import { Badge } from "@/components/ui/badge";
 
-import { useState, useEffect } from "react"
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
-import { Button } from "@/components/ui/button"
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { Label } from "@/components/ui/label"
-import { Loader2, Filter, RefreshCw, Globe, Users, MapPin, Banknote, BarChart4 } from "lucide-react"
-import CountriesService from "@/services/countriesService"
-import { Badge } from "@/components/ui/badge"
-
-
-
-
-const regions = ["Africa", "Americas", "Asia", "Europe", "Oceania"]
+const regions = ["Africa", "Americas", "Asia", "Europe", "Oceania"];
 const populationRanges = [
   { min: 0, max: 1000000, label: "< 1M" },
   { min: 1000000, max: 10000000, label: "1M - 10M" },
   { min: 10000000, max: 100000000, label: "10M - 100M" },
   { min: 100000000, max: 2000000000, label: "> 100M" },
-]
+];
 
 export default function FilterPage() {
-  const [countries, setCountries] = useState([])
-  const [filteredCountries, setFilteredCountries] = useState([])
-  const [loading, setLoading] = useState(false)
-  const [error, setError] = useState(null)
-  
+  const [countries, setCountries] = useState([]);
+  const [filteredCountries, setFilteredCountries] = useState([]);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(null);
+
   // Filter states
-  const [selectedRegions, setSelectedRegions] = useState([])
-  const [populationRange, setPopulationRange] = useState([0, 2000000000])
-  const [areaRange, setAreaRange] = useState([0, 20000000])
-  const [hasMultipleCurrencies, setHasMultipleCurrencies] = useState(null)
-  
+  const [selectedRegions, setSelectedRegions] = useState([]);
+  const [populationRange, setPopulationRange] = useState([0, 2000000000]);
+  const [areaRange, setAreaRange] = useState([0, 20000000]);
+  const [hasMultipleCurrencies, setHasMultipleCurrencies] = useState(null);
 
   // Stats
   const [stats, setStats] = useState({
@@ -40,102 +64,114 @@ export default function FilterPage() {
     averagePopulation: 0,
     largestCountry: "",
     smallestCountry: "",
-  })
+  });
 
   const fetchCountries = async () => {
-    setLoading(true)
-    setError(null)
+    setLoading(true);
+    setError(null);
 
     try {
-      const data = await CountriesService.getAllCountries()
-      setCountries(data)
-      setFilteredCountries(data)
-      
+      const data = await CountriesService.getAllCountries();
+      setCountries(data);
+      setFilteredCountries(data);
+
       // Calculate stats
-      const totalPop = data.reduce((sum, country) => sum + country.population, 0)
-      const avgPop = Math.round(totalPop / data.length)
-      
-      const largest = [...data].sort((a, b) => b.area - a.area)[0]
-      const smallest = [...data].filter(c => c.area > 0).sort((a, b) => a.area - b.area)[0]
-      
+      const totalPop = data.reduce(
+        (sum, country) => sum + country.population,
+        0
+      );
+      const avgPop = Math.round(totalPop / data.length);
+
+      const largest = [...data].sort((a, b) => b.area - a.area)[0];
+      const smallest = [...data]
+        .filter((c) => c.area > 0)
+        .sort((a, b) => a.area - b.area)[0];
+
       setStats({
         totalCountries: data.length,
         averagePopulation: avgPop,
         largestCountry: largest?.name.common || "Unknown",
         smallestCountry: smallest?.name.common || "Unknown",
-      })
-      
+      });
     } catch (err) {
-      setError(err instanceof Error ? err.message : "An unknown error occurred")
-      setCountries([])
-      setFilteredCountries([])
+      setError(
+        err instanceof Error ? err.message : "An unknown error occurred"
+      );
+      setCountries([]);
+      setFilteredCountries([]);
     } finally {
-      setLoading(false)
+      setLoading(false);
     }
-  }
+  };
 
   const applyFilters = () => {
-    let filtered = [...countries]
-    
+    let filtered = [...countries];
+
     // Filter by region
     if (selectedRegions.length > 0) {
-      filtered = filtered.filter(country => selectedRegions.includes(country.region))
+      filtered = filtered.filter((country) =>
+        selectedRegions.includes(country.region)
+      );
     }
-    
+
     // Filter by population
     filtered = filtered.filter(
-      country => country.population >= populationRange[0] && country.population <= populationRange[1]
-    )
-    
+      (country) =>
+        country.population >= populationRange[0] &&
+        country.population <= populationRange[1]
+    );
+
     // Filter by area
     filtered = filtered.filter(
-      country => country.area >= areaRange[0] && country.area <= areaRange[1]
-    )
-    
+      (country) => country.area >= areaRange[0] && country.area <= areaRange[1]
+    );
+
     // Filter by multiple currencies
     if (hasMultipleCurrencies !== null) {
-      filtered = filtered.filter(country => {
-        const currencyCount = country.currencies ? Object.keys(country.currencies).length : 0
-        return hasMultipleCurrencies ? currencyCount > 1 : currencyCount <= 1
-      })
+      filtered = filtered.filter((country) => {
+        const currencyCount = country.currencies
+          ? Object.keys(country.currencies).length
+          : 0;
+        return hasMultipleCurrencies ? currencyCount > 1 : currencyCount <= 1;
+      });
     }
-    
-    setFilteredCountries(filtered)
-  }
+
+    setFilteredCountries(filtered);
+  };
 
   const resetFilters = () => {
-    setSelectedRegions([])
-    setPopulationRange([0, 2000000000])
-    setAreaRange([0, 20000000])
-    setHasMultipleCurrencies(null)
-    setFilteredCountries(countries)
-  }
+    setSelectedRegions([]);
+    setPopulationRange([0, 2000000000]);
+    setAreaRange([0, 20000000]);
+    setHasMultipleCurrencies(null);
+    setFilteredCountries(countries);
+  };
 
   // Format large numbers with commas
   const formatNumber = (num) => {
-    return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",")
-  }
+    return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  };
 
   // Toggle region selection
   const toggleRegion = (region) => {
     if (selectedRegions.includes(region)) {
-      setSelectedRegions(selectedRegions.filter(r => r !== region))
+      setSelectedRegions(selectedRegions.filter((r) => r !== region));
     } else {
-      setSelectedRegions([...selectedRegions, region])
+      setSelectedRegions([...selectedRegions, region]);
     }
-  }
+  };
 
   // Initial fetch
   useEffect(() => {
-    fetchCountries()
-  }, [])
+    fetchCountries();
+  }, []);
 
   return (
     <div className="container my-20 mx-auto space-y-6 px-4 md:px-6">
       <div className="flex flex-col md:flex-row gap-6">
         {/* Filter Card */}
         <div className="w-full md:w-1/3">
-          <Card className="h-full">
+          <Card className="">
             <CardHeader className="pb-3">
               <div className="flex justify-between items-center">
                 <div>
@@ -226,7 +262,7 @@ export default function FilterPage() {
                   <SelectContent>
                     <SelectItem value="0-20000000">All Areas</SelectItem>
                     <SelectItem value="0-10000">
-                      Small (&lps; 10,000 km²)
+                      Small (&lt; 10,000 km²)
                     </SelectItem>
                     <SelectItem value="10000-100000">
                       Medium (10,000 - 100,000 km²)
@@ -247,7 +283,7 @@ export default function FilterPage() {
                   <Banknote className="h-4 w-4" />
                   Currency Status
                 </Label>
-                <div className="flex gap-2">
+                <div className="flex gap-2 flex-wrap">
                   <Button
                     variant={
                       hasMultipleCurrencies === true ? "default" : "outline"
@@ -277,7 +313,7 @@ export default function FilterPage() {
                 </div>
               </div>
             </CardContent>
-            <CardFooter className="flex justify-end">
+            <CardFooter className="flex justify-between">
               <Button variant="outline" onClick={resetFilters}>
                 Reset
               </Button>{" "}
@@ -388,51 +424,51 @@ export default function FilterPage() {
                     </TabsTrigger>
                   </TabsList>
                   <TabsContent value="stats" className="pt-4">
-                    <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 text-center">
                       <Card>
-                        <CardHeader className="py-3">
+                        <CardHeader className="py-3 px-3 md:px-5">
                           <CardTitle className="text-sm font-medium text-muted-foreground">
                             Total Countries
                           </CardTitle>
                         </CardHeader>
-                        <CardContent className="py-0">
-                          <div className="text-2xl font-bold">
+                        <CardContent className="py-0 px-3 md:px-5">
+                          <div className="text-base sm:text-xl md:text-xl font-bold">
                             {stats.totalCountries}
                           </div>
                         </CardContent>
                       </Card>
                       <Card>
-                        <CardHeader className="py-3">
+                        <CardHeader className="py-3 px-3 md:px-5">
                           <CardTitle className="text-sm font-medium text-muted-foreground">
                             Avg. Population
                           </CardTitle>
                         </CardHeader>
-                        <CardContent className="py-0">
-                          <div className="text-2xl font-bold">
+                        <CardContent className="py-0 px-3 md:px-5">
+                          <div className="text-base sm:text-xl md:text-xl font-bold">
                             {formatNumber(stats.averagePopulation)}
                           </div>
                         </CardContent>
                       </Card>
                       <Card>
-                        <CardHeader className="py-3">
+                        <CardHeader className="py-3 px-3 md:px-5">
                           <CardTitle className="text-sm font-medium text-muted-foreground">
                             Largest Country
                           </CardTitle>
                         </CardHeader>
-                        <CardContent className="py-0">
-                          <div className="text-2xl font-bold">
+                        <CardContent className="py-0 px-3 md:px-5">
+                          <div className="text-base sm:text-xl md:text-xl font-bold">
                             {stats.largestCountry}
                           </div>
                         </CardContent>
                       </Card>
                       <Card>
-                        <CardHeader className="py-3">
+                        <CardHeader className="py-3 px-3 md:px-5">
                           <CardTitle className="text-sm font-medium text-muted-foreground">
                             Smallest Country
                           </CardTitle>
                         </CardHeader>
-                        <CardContent className="py-0">
-                          <div className="text-2xl font-bold">
+                        <CardContent className="py-0 px-3 md:px-5">
+                          <div className="text-base sm:text-xl md:text-xl font-bold">
                             {stats.smallestCountry}
                           </div>
                         </CardContent>

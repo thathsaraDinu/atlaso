@@ -47,10 +47,7 @@ export default function CountryCardGrid({
 
   if (countries?.length === 0) {
     return (
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 1.2, duration: 0.8 }}
+      <div
         className="flex flex-col items-center justify-center py-16 text-center container mx-auto"
       >
         <Globe2 className="h-16 w-16 text-muted-foreground mb-4" />
@@ -60,7 +57,7 @@ export default function CountryCardGrid({
             ? `No results for "${searchTerm}". Try a different search term.`
             : "Try changing your filters or search criteria."}
         </p>
-      </motion.div>
+      </div>
     );
   }
 

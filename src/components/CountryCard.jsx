@@ -1,25 +1,19 @@
 import { useMemo } from "react";
 import { motion } from "framer-motion";
 import { Heart, Users, MapPin } from "lucide-react";
-import {
-  Card,
-  CardContent,
-  CardHeader,
-} from "@/components/ui/card";
+import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { Badge } from "@/components/ui/badge";
 import { AspectRatio } from "@/components/ui/aspect-ratio";
 import { formatNumber, getCountryEmojiFlag, regionColors } from "@/lib/utils";
 
 export function CountryCard({ country, index }) {
-
   // Extract first capital city or N/A
   const capital = useMemo(() => {
     return country.capital && country.capital.length > 0
       ? country.capital[0]
       : "N/A";
   }, [country]);
-
 
   return (
     <motion.div
