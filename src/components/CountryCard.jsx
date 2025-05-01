@@ -1,21 +1,17 @@
 import { useMemo } from "react";
-import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Heart, Users, MapPin } from "lucide-react";
 import {
   Card,
   CardContent,
   CardHeader,
-  CardFooter,
 } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import { AspectRatio } from "@/components/ui/aspect-ratio";
 import { formatNumber, getCountryEmojiFlag, regionColors } from "@/lib/utils";
 
 export function CountryCard({ country, index }) {
-  const navigate = useNavigate();
 
   // Extract first capital city or N/A
   const capital = useMemo(() => {
@@ -24,28 +20,15 @@ export function CountryCard({ country, index }) {
       : "N/A";
   }, [country]);
 
-  // Animation variants
-  const cardVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: (i) => ({
-      opacity: 1,
-      y: 0,
-      transition: {
-        delay: i * 0.05,
-        duration: 0.3,
-        ease: "easeOut",
-      },
-    }),
-  };
 
   return (
     <motion.div
-      variants={cardVariants}
-      initial="hidden"
-      animate="visible"
-      custom={index}
-      transition={{ duration: 0.2 }}
-      className="transition-transform duration-300 hover:-translate-y-1"
+      key={index}
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.5, delay: 0.05 * index }}
+      className="transition-transform duration-300 hover:-translate-y-1 h-full"
     >
       <Card className="overflow-hidden border h-full flex flex-col hover:shadow-md transition-all cursor-pointer py-0">
         <div>
@@ -60,11 +43,11 @@ export function CountryCard({ country, index }) {
           </CardHeader>
           <CardContent className="flex flex-col space-y-3 p-4 flex-grow">
             <div className="flex justify-between items-start">
-              <div>
-                <h3 className="font-bold text-lg line-clamp-1">
+              <div className="flex flex-col space-y-1 items-start">
+                <h3 className="font-bold text-lg line-clamp-1 text-start">
                   {getCountryEmojiFlag(country.cca2)} {country.name.common}
                 </h3>
-                <p className="text-xs text-muted-foreground">
+                <p className="text-xs text-muted-foreground text-start">
                   {country.name.official}
                 </p>
               </div>

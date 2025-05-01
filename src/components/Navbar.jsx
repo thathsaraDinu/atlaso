@@ -65,9 +65,19 @@ export function Navbar() {
 
   const authNavItems = [
     {
-      path: "/dashboard",
-      label: "Dashboard",
+      path: "/filters",
+      label: "Filters",
       icon: <LayoutDashboard className="h-4 w-4 mr-2" />,
+    },
+    {
+      path: "/codes",
+      label: "Codes",
+      icon: <Search className="h-4 w-4 mr-2" />,  
+    },
+    {
+      path: "/languages",  
+      label: "Languages",
+      icon: <Search className="h-4 w-4 mr-2" />,
     },
   ];
 
@@ -99,9 +109,9 @@ export function Navbar() {
     >
       <div className="container mx-auto flex items-center justify-between h-16 px-4 md:px-6">
         {/* Logo */}
-        <Link to="/" className="flex items-center gap-2 font-bold text-xl">
-          <Globe className="h-6 w-6" />
-          <span className="hidden sm:inline">My App</span>
+        <Link to="/" className="flex items-center gap-2.5 font-bold text-xl">
+          <img src="/favicon.ico" alt="Logo" className="h-8 w-8" />
+          <span className="hidden sm:inline">Atlaso</span>
         </Link>
 
         {/* Desktop Navigation */}
@@ -188,7 +198,7 @@ export function Navbar() {
                 <div className="flex justify-between items-center">
                   <div className="flex items-center gap-2">
                     <Globe className="h-5 w-5" />
-                    <span className="font-bold">My App</span>
+                    <span className="font-bold">Atlaso</span>
                   </div>
                 </div>
                 <nav className="flex flex-col gap-1">

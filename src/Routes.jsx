@@ -6,6 +6,9 @@ import NotFound from "./pages/NotFound";
 import { Home } from "./pages/home";
 import { useAuth } from "./contexts/auth";
 import AuthHome from "./pages/auth-home";
+import FilterPage from "./pages/filter-page";
+import CountrySearchByCodes from "./pages/codes";
+import LanguagesPage from "./pages/languages-page";
 
 const ProtectedRoute = ({ children }) => {
   const { currentUser, loading } = useAuth();
@@ -45,10 +48,27 @@ const AppRoutes = () => {
 
       {/* Protected Routes - only accessible when logged in */}
       <Route
-        path="/something"
+        path="/filters"
         element={
           <ProtectedRoute>
-            <AuthHome />
+            <FilterPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/codes"
+        element={
+          <ProtectedRoute>
+            <CountrySearchByCodes />
+          </ProtectedRoute>
+        }
+      />
+
+      <Route
+        path="/languages"
+        element={
+          <ProtectedRoute>
+            <LanguagesPage />
           </ProtectedRoute>
         }
       />

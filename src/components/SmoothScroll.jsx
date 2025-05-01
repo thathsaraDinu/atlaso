@@ -1,4 +1,3 @@
-// src/components/ScrollToTop.jsx
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 
@@ -8,7 +7,7 @@ export default function ScrollToTop() {
   useEffect(() => {
     window.scrollTo({
       top: 0,
-      behavior: "smooth", // This enables smooth scrolling
+      behavior: "smooth",
     });
   }, [pathname]);
 

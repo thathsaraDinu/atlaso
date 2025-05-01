@@ -16,24 +16,17 @@ import React from "react";
 import { useState } from "react";
 import { useCallback } from "react";
 import { CountryDetailDialog } from "./CountryDetailDialog";
+import CountryCardGrid from "./CountryCardGrid";
+import { toast } from "sonner";
 
-export function CountryList({searchTerm}) {
+export function CountryList({ searchTerm }) {
   const [loading, setLoading] = useState(true);
   const [countries, setCountries] = useState([]);
   const [selectedRegion, setSelectedRegion] = useState("");
-  const [selectedCountry, setSelectedCountry] = useState(null);
-  const [dialogOpen, setDialogOpen] = useState(false);
-
-  const handleCountryClick = (country, e) => {
-    e.preventDefault(); // Prevent the navigation from CountryCard
-    setSelectedCountry(country);
-    setDialogOpen(true);
-  };
-
-  console.log(countries);
 
   const fetchCountries = useCallback(async () => {
     try {
+      setLoading(true);
       const response = await CountriesService.getAllCountries();
       setCountries(response);
       setLoading(false);
@@ -46,7 +39,7 @@ export function CountryList({searchTerm}) {
 
   useEffect(() => {
     fetchCountries();
-  }, []);
+  }, [fetchCountries]);
 
   // handle filtering by region
   useEffect(() => {
@@ -60,7 +53,7 @@ export function CountryList({searchTerm}) {
         setLoading(false);
       } catch (error) {
         setLoading(false);
-        console.error("Error fetching countries by region:", error);
+        toast.error("Error fetching countries by region: " + error);
       }
     };
 
@@ -71,6 +64,31 @@ export function CountryList({searchTerm}) {
       fetchCountries();
     }
   }, [selectedRegion, fetchCountries]);
+
+  // handle search term
+  useEffect(() => {
+    if (searchTerm) {
+      window.scrollTo({ top: window.innerHeight - 40, behavior: "smooth" });
+      const fetchCountriesBySearchTerm = async () => {
+        try {
+          setLoading(true);
+          const response = await CountriesService.getCountriesByName(
+            searchTerm
+          );
+          setCountries(response);
+          setLoading(false);
+        } catch (error) {
+          setLoading(false);
+          toast.error("Error fetching countries by search term: " + error);
+        }
+      };
+
+      fetchCountriesBySearchTerm();
+    } else {
+      // If no search term is provided, fetch all countries again
+      fetchCountries();
+    }
+  }, [searchTerm, fetchCountries]);
 
   // handle sorting
   const handleSort = (value) => {
@@ -92,44 +110,19 @@ export function CountryList({searchTerm}) {
     setCountries(sortedCountries);
   };
 
-  if (loading) {
-    return (
-      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 container mx-auto px-4 gap-4">
-        {[...Array(12)].map((_, index) => (
-          <div key={index} className="flex flex-col space-y-3">
-            <Skeleton className="h-[200px] w-full rounded-md" />
-            <Skeleton className="h-4 w-3/4" />
-            <Skeleton className="h-4 w-1/2" />
-          </div>
-        ))}
-      </div>
-    );
-  }
-
-  if (countries?.length === 0) {
-    return (
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        className="flex flex-col items-center justify-center py-16 text-center container mx-auto"
-      >
-        <Globe2 className="h-16 w-16 text-muted-foreground mb-4" />
-        <h2 className="text-2xl font-bold">No countries found</h2>
-        <p className="text-muted-foreground mt-2">
-          {searchTerm
-            ? `No results for "${searchTerm}". Try a different search term.`
-            : "Try changing your filters or search criteria."}
-        </p>
-      </motion.div>
-    );
-  }
-
   return (
     <div className="container mx-auto">
       <div className="flex flex-col md:flex-row justify-between items-center mb-6 gap-4 ">
         <div className="text-sm text-muted-foreground">
-          Showing <span className="font-medium">{countries.length}</span>{" "}
-          countries
+          Showing{" "}
+          {searchTerm ? (
+            <span className="font-medium">results for "{searchTerm}"</span>
+          ) : (
+            <>
+              <span className="font-medium">{countries.length} </span>
+              <span>countries</span>
+            </>
+          )}
         </div>
         <div className="flex items-center flex-wrap justify-center gap-4">
           <RegionFilter
@@ -159,23 +152,7 @@ export function CountryList({searchTerm}) {
           </div>
         </div>
       </div>
-      <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 px-4">
-        {countries?.map((country, index) => (
-          <button
-            key={index}
-            onClick={(e) => handleCountryClick(country, e)}
-            className="cursor-pointer"
-          >
-            <CountryCard key={country.cca3} country={country} index={index} />
-          </button>
-        ))}
-        {/* Pass the countries data to the dialog */}
-      </div>
-      <CountryDetailDialog
-        country={selectedCountry}
-        onOpenChange={setDialogOpen}
-        open={dialogOpen}
-      />{" "}
+      <CountryCardGrid countries={countries} loading={loading} />
     </div>
   );
 }

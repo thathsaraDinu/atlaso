@@ -1,14 +1,14 @@
 
 import { useState, useEffect } from "react"
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "./components/ui/card"
-import { Button } from "./components/ui/button"
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "./components/ui/select"
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "./components/ui/table"
-import { Badge } from "./components/ui/badge"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "./components/ui/tabs"
-import { Label } from "./components/ui/label"
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
+import { Button } from "@/components/ui/button"
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { Label } from "@/components/ui/label"
 import { Loader2, Filter, RefreshCw, Globe, Users, MapPin, Banknote, BarChart4 } from "lucide-react"
 import CountriesService from "@/services/countriesService"
+import { Badge } from "@/components/ui/badge"
 
 
 
@@ -21,7 +21,7 @@ const populationRanges = [
   { min: 100000000, max: 2000000000, label: "> 100M" },
 ]
 
-export default function App() {
+export default function FilterPage() {
   const [countries, setCountries] = useState([])
   const [filteredCountries, setFilteredCountries] = useState([])
   const [loading, setLoading] = useState(false)
@@ -131,7 +131,7 @@ export default function App() {
   }, [])
 
   return (
-    <div className="container mx-auto py-8">
+    <div className="container my-20 mx-auto space-y-6 px-4 md:px-6">
       <div className="flex flex-col md:flex-row gap-6">
         {/* Filter Card */}
         <div className="w-full md:w-1/3">

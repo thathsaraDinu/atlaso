@@ -1,5 +1,3 @@
-"use client";
-
 import { useState } from "react";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -81,7 +79,7 @@ export function CountryDetailDialog({ country, open, onOpenChange }) {
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-4xl p-0 overflow-hidden max-h-[90vh] overflow-y-auto md:max-w-xl">
+      <DialogContent className="max-w-4xl p-0 overflow-hidden max-h-[90vh] overflow-y-auto md:max-w-2xl">
         {/* Hero Section with Flag Background */}
         <div
           className="relative h-48 overflow-hidden"
@@ -116,14 +114,6 @@ export function CountryDetailDialog({ country, open, onOpenChange }) {
               )}
             </div>
           </div>
-
-          {/* Close button */}
-          <button
-            onClick={() => onOpenChange(false)}
-            className="absolute top-4 right-4 p-1 rounded-full bg-black/30 text-white hover:bg-black/50 transition-colors"
-          >
-            <X className="h-5 w-5" />
-          </button>
         </div>
 
         {/* Quick Stats */}
@@ -154,7 +144,6 @@ export function CountryDetailDialog({ country, open, onOpenChange }) {
         {/* Main Content */}
         <div
           className="p-6 overflow-y-auto"
-          style={{ maxHeight: "calc(90vh - 48px - 57px - 64px)" }}
         >
           <Tabs
             defaultValue="overview"
@@ -169,7 +158,7 @@ export function CountryDetailDialog({ country, open, onOpenChange }) {
               <TabsTrigger value="codes">Codes</TabsTrigger>
             </TabsList>
 
-            <TabsContent value="overview" className="space-y-6">
+            <TabsContent value="overview" className="space-y-6 ">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {/* Left Column */}
                 <div className="space-y-6">
