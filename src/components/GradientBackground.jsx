@@ -41,36 +41,7 @@ export default function GradientBackground() {
         </svg>
       </div>
 
-      {/* Floating animated dots */}
-      <div className="fixed inset-0 -z-30 overflow-hidden pointer-events-none">
-        {Array.from({ length: 30 }).map((_, i) => (
-          <motion.div
-            key={i}
-            className="absolute rounded-full bg-blue-600 dark:bg-white opacity-20 dark:opacity-30"
-            style={{
-              width: `${Math.random() * 5 + 2}px`,
-              height: `${Math.random() * 5 + 1}px`,
-            }}
-            animate={{
-              x: [
-                `${Math.random() * 100}vw`,
-                `${Math.random() * 100}vw`,
-                `${Math.random() * 100}vw`,
-              ],
-              y: [
-                `${Math.random() * 100}vh`,
-                `${Math.random() * 100}vh`,
-                `${Math.random() * 100}vh`,
-              ],
-            }}
-            transition={{
-              duration: Math.random() * 80 + 60,
-              repeat: Infinity,
-              ease: "linear",
-            }}
-          />
-        ))}
-      </div>
+      
     </>
   );
 }
