@@ -1,6 +1,5 @@
 import { useEffect } from "react";
-import { Skeleton } from "@/components/ui/skeleton";
-import { Globe2, Filter } from "lucide-react";
+import { Filter } from "lucide-react";
 import { motion } from "framer-motion";
 import {
   Select,
@@ -9,13 +8,11 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { CountryCard } from "./CountryCard";
 import { RegionFilter } from "./RegionFilter";
 import CountriesService from "@/services/countriesService";
 import React from "react";
 import { useState } from "react";
 import { useCallback } from "react";
-import { CountryDetailDialog } from "./CountryDetailDialog";
 import CountryCardGrid from "./CountryCardGrid";
 import { toast } from "sonner";
 

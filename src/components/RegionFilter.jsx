@@ -10,7 +10,6 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { regionEmoji } from "@/lib/utils";
-import { useState } from "react";
 
 const regions = [
   { value: "", label: "All Regions" },

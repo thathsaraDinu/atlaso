@@ -30,7 +30,6 @@ function Register() {
   const [isLoading, setIsLoading] = React.useState(false);
   const [error, setError] = React.useState("");
 
-  // Initialize form with react-hook-form and zod resolver
   const form = useForm({
     resolver: zodResolver(registerSchema),
     defaultValues: {
@@ -46,7 +45,6 @@ function Register() {
 
     try {
       await createUserWithEmailAndPassword(auth, data.email, data.password);
-      // Success handling would go here
     } catch (error) {
       setError(error.message);
     } finally {

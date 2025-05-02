@@ -1,7 +1,6 @@
 import React from "react";
 import { CountryCard } from "./CountryCard";
 import { Skeleton } from "./ui/skeleton";
-import { motion } from "framer-motion";
 import { Globe2 } from "lucide-react";
 import { useState } from "react";
 import { CountryDetailDialog } from "./CountryDetailDialog";

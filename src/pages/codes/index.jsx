@@ -10,17 +10,13 @@ import {
   Flag,
   Navigation,
   Compass,
-  Map,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Alert, AlertDescription } from "@/components/ui/alert";
 import CountryCardGrid from "@/components/CountryCardGrid";
 import CountriesService from "@/services/countriesService";
 
-// Popular country codes for quick search
 const popularCountries = [
   { code: "us", name: "United States" },
   { code: "gb", name: "United Kingdom" },
@@ -105,7 +101,7 @@ export default function CountrySearchByCodes() {
 
   return (
     <div className="space-y-6 md:space-y-12 my-12">
-      {/* Creative Header Section */}
+      {/* Header Section */}
       <div className="relative overflow-hidden h-[80vh] md:h-[60vh] grid place-items-center">
         <div className="absolute top-0 left-0 w-full h-full opacity-10 ">
           <div className="absolute top-10 left-[10%] animate-pulse">
@@ -176,7 +172,7 @@ export default function CountrySearchByCodes() {
       </div>
 
       <div className="container mx-auto px-4">
-        {/* Quick search section moved below header */}
+        {/* Quick search section */}
         <div className="bg-card border rounded-lg p-4 mb-8">
           <h2 className="font-medium mb-2 flex items-center">
             <Search className="h-4 w-4 mr-2 text-muted-foreground" />

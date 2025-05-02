@@ -13,8 +13,8 @@ export function Hero({ setSearchTerm }) {
       <div className="container relative z-10 mx-auto px-4 h-full flex items-center">
         <div className="max-w-4xl mx-auto text-center">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
             transition={{ duration: 0.8 }}
             className="mb-8"
           >
@@ -34,8 +34,8 @@ export function Hero({ setSearchTerm }) {
           {currentUser ? (
             <>
               <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
                 transition={{ delay: 0.3, duration: 0.8 }}
                 className="mb-8 md:mb-10"
               >
@@ -54,8 +54,6 @@ export function Hero({ setSearchTerm }) {
                     className="w-full py-3 md:py-4 px-6 pr-16 rounded-full 
                   bg-white dark:bg-white/10 
                   border border-blue-100 dark:border-white/20 
-                  text-blue-900 dark:text-white 
-                  placeholder-blue-400 dark:placeholder-blue-200/70 
                   shadow-md dark:shadow-none
                   focus:outline-none focus:ring-2 focus:ring-blue-400"
                     placeholder="Search for a country..."
@@ -108,8 +106,8 @@ export function Hero({ setSearchTerm }) {
             </>
           ) : (
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
               transition={{ delay: 0.3, duration: 0.8 }}
               className="mb-8 md:mb-16"
             >
