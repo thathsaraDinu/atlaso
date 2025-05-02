@@ -8,7 +8,7 @@ import { AspectRatio } from "@/components/ui/aspect-ratio";
 import { formatNumber, getCountryEmojiFlag, regionColors } from "@/lib/utils";
 
 export function CountryCard({ country, index }) {
-  // Extract first capital city or N/A
+
   const capital = useMemo(() => {
     return country.capital && country.capital.length > 0
       ? country.capital[0]
@@ -20,8 +20,8 @@ export function CountryCard({ country, index }) {
       key={index}
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.5, delay: 0.05 * index }}
+      viewport={{ once: true, amount: 0.3 }}
+      transition={{ duration: 0.5}}
       className="transition-transform duration-300 hover:-translate-y-1 h-full"
     >
       <Card className="overflow-hidden border h-full flex flex-col hover:shadow-md transition-all cursor-pointer py-0">

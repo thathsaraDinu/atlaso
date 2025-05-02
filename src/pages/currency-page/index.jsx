@@ -6,11 +6,8 @@ import { Coins } from "lucide-react";
 import { Banknote } from "lucide-react";
 import { Wallet } from "lucide-react";
 import {
-  LanguagesIcon,
   Search,
-  MessageSquare,
   Globe,
-  Book,
 } from "lucide-react";
 import { useState } from "react";
 
@@ -64,7 +61,7 @@ export default function CurrencyPage() {
 
   return (
     <div className="space-y-6 md:space-y-12 my-12">
-      {/* Hero Section (unchanged) */}
+      {/* Hero Section */}
       <div className="relative overflow-hidden h-[80vh] md:h-[60vh] grid place-items-center">
         <div className="absolute top-0 left-0 w-full h-full opacity-10">
           <div className="absolute top-10 left-[10%] animate-pulse">

@@ -29,7 +29,6 @@ function Login() {
   const [isLoading, setIsLoading] = React.useState(false);
   const [error, setError] = React.useState("");
 
-  // Initialize form with react-hook-form and zod resolver
   const form = useForm({
     resolver: zodResolver(loginSchema),
     defaultValues: {
@@ -44,7 +43,6 @@ function Login() {
 
     try {
       await signInWithEmailAndPassword(auth, data.email, data.password);
-      // Success handling would go here
     } catch (error) {
       setError(error.message);
     } finally {
