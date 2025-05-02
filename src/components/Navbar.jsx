@@ -27,14 +27,16 @@ import { useTheme } from "@/contexts/theme";
 import { Coins } from "lucide-react";
 import { Languages } from "lucide-react";
 import { Code } from "lucide-react";
+import LogoutAlertDialog from "./LogoutDialog";
 
 export function Navbar() {
   const location = useLocation();
   const navigate = useNavigate();
-  const { currentUser, logout } = useAuth();
+  const { currentUser } = useAuth();
   const { theme, setTheme } = useTheme();
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [isLogoutDialogOpen, setIsLogoutDialogOpen] = useState(false);
 
   const handleScroll = () => {
     const offset = window.scrollY;
@@ -52,16 +54,6 @@ export function Navbar() {
     setTheme(theme === "light" ? "dark" : "light");
   };
 
-  const handleLogout = async () => {
-    try {
-      await logout();
-      navigate("/");
-      setMobileMenuOpen(false);
-    } catch (error) {
-      console.error("Failed to log out", error);
-    }
-  };
-
   const commonNavItems = [
     { path: "/", label: "Home", icon: <Home className="h-4 w-4 mr-2" /> },
   ];
@@ -69,24 +61,24 @@ export function Navbar() {
   const authNavItems = [
     {
       path: "/filters",
-      label: "Filters",
+      label: "Filter",
       icon: <LayoutDashboard className="h-4 w-4 mr-2" />,
     },
     {
       path: "/codes",
-      label: "Codes",
-      icon: <Code className="h-4 w-4 mr-2" />,  
+      label: "Code",
+      icon: <Code className="h-4 w-4 mr-2" />,
     },
     {
-      path: "/languages",  
-      label: "Languages",
+      path: "/languages",
+      label: "Language",
       icon: <Languages className="h-4 w-4 mr-2" />,
     },
     {
       path: "/currencies",
-      label: "Currencies",
+      label: "Currency",
       icon: <Coins className="h-4 w-4 mr-2" />,
-    }
+    },
   ];
 
   const guestNavItems = [
@@ -110,9 +102,7 @@ export function Navbar() {
   return (
     <header
       className={`fixed top-0 w-full z-40 transition-all duration-300 ${
-        scrolled
-          ? "bg-background/95 backdrop-blur-sm shadow-md"
-          : "bg-transparent"
+        scrolled ? "bg-muted/40 backdrop-blur-sm shadow-md" : "bg-transparent"
       }`}
     >
       <div className="container mx-auto flex items-center justify-between h-16 px-4 md:px-6">
@@ -130,9 +120,7 @@ export function Navbar() {
               to={item.path}
               className={`relative inline-flex flex-col items-center px-3 py-2 text-base font-medium transition-colors group
         ${
-          isActive(item.path)
-            ? "text-primary"
-            : "text-primary/60 hover:text-primary"
+          isActive(item.path) ? "text-primary" : "text-white hover:text-primary"
         }`}
             >
               {item.label}
@@ -147,7 +135,6 @@ export function Navbar() {
           ))}
         </nav>
 
-        {/* Search and Theme Controls */}
         <div className="flex items-center gap-2">
           <Button
             variant="ghost"
@@ -168,9 +155,8 @@ export function Navbar() {
                 <Button
                   variant="ghost"
                   size="md"
-                  className="hidden md:flex text-base p-2"
+                  className="hidden md:flex text-base py-2 px-3"
                 >
-                  <User className="h-4 w-4 mr-2" />
                   {currentUser.email
                     ? currentUser.email.split("@")[0]
                     : "Account"}
@@ -182,7 +168,7 @@ export function Navbar() {
                   Profile
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
-                <DropdownMenuItem onSelect={handleLogout}>
+                <DropdownMenuItem onSelect={() => setIsLogoutDialogOpen(true)}>
                   <LogOut className="h-4 w-4 mr-2" />
                   Logout
                 </DropdownMenuItem>
@@ -228,7 +214,10 @@ export function Navbar() {
                   {currentUser && (
                     <button
                       className="inline-flex items-center px-3 py-2 rounded-md text-base font-medium text-muted-foreground hover:bg-muted hover:text-foreground"
-                      onClick={handleLogout}
+                      onClick={() => {
+                        setIsLogoutDialogOpen(true);
+                        setMobileMenuOpen(false);
+                      }}
                     >
                       <LogOut className="h-4 w-4 mr-2" />
                       Logout
@@ -240,6 +229,10 @@ export function Navbar() {
           </Sheet>
         </div>
       </div>
+      <LogoutAlertDialog
+        isOpen={isLogoutDialogOpen}
+        onClose={() => setIsLogoutDialogOpen(false)}
+      />
     </header>
   );
 }

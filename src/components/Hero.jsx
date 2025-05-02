@@ -77,7 +77,7 @@ export function Hero({ setSearchTerm }) {
                   size="lg"
                   className="bg-blue-600 hover:bg-blue-700 dark:bg-blue-600 dark:hover:bg-blue-700 
                 text-white px-8 py-6 rounded-full text-lg flex items-center gap-2 cursor-pointer
-                shadow-lg shadow-blue-200 dark:shadow-blue-900/30"
+               "
                   onClick={() =>
                     window.scrollTo({
                       top: window.innerHeight - 40,
