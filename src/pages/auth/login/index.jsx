@@ -24,6 +24,7 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { loginSchema } from "@/schemas/loginSchema";
+import { toast } from "sonner";
 
 function Login() {
   const [isLoading, setIsLoading] = React.useState(false);
@@ -42,9 +43,23 @@ function Login() {
     setIsLoading(true);
 
     try {
-      await signInWithEmailAndPassword(auth, data.email, data.password);
+      const response = await signInWithEmailAndPassword(
+        auth,
+        data.email,
+        data.password
+      );
+      if (response.user) {
+        toast.success("Login successful!");
+      }
     } catch (error) {
-      setError(error.message);
+      console.log(error.code);
+      if (error.code === "auth/invalid-credential") {
+        setError("Invalid email or password. Please try again.");
+      } else if (error.code === "auth/too-many-requests") {
+        setError("Too many requests. Please try again later.");
+      } else {
+        setError("An unexpected error occurred. Please try again.");
+      }
     } finally {
       setIsLoading(false);
     }
@@ -102,15 +117,7 @@ function Login() {
                   name="password"
                   render={({ field }) => (
                     <FormItem>
-                      <div className="flex items-center justify-between">
-                        <FormLabel>Password</FormLabel>
-                        <a
-                          href="#"
-                          className="text-sm font-medium text-primary hover:underline"
-                        >
-                          Forgot password?
-                        </a>
-                      </div>
+                      <FormLabel>Password</FormLabel>
                       <div className="relative">
                         <Lock className="absolute left-3 top-3 h-4 w-4 text-gray-400" />
                         <FormControl>
@@ -132,6 +139,14 @@ function Login() {
                 </Button>
               </form>
             </Form>
+            <div className="mt-4 text-center">
+              <span className="text-sm ">
+                Don't have an account?{" "}
+                <a href="/register" className="text-primary hover:underline">
+                  Register
+                </a>
+              </span>
+            </div>
           </CardContent>
         </Card>
       </div>
