@@ -101,7 +101,7 @@ export function Footer() {
               <span className="text-red-500">
                 <Heart size={12} className="inline fill-current" />
               </span>{" "}
-              by the Thathsara Dinuwan.
+              by Thathsara Dinuwan.
             </p>
           </div>
         </div>
