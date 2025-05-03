@@ -1,5 +1,6 @@
 import CountryCardGrid from "@/components/CountryCardGrid";
 import { Badge } from "@/components/ui/badge";
+import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import CountriesService from "@/services/countriesService";
 import { Languages } from "lucide-react";
 import {
@@ -18,6 +19,18 @@ export default function LanguagesPage() {
     error: null,
     searchQuery: "",
   });
+
+  const languages = [
+    "English",
+    "Spanish",
+    "French",
+    "German",
+    "Italian",
+    "Portuguese",
+    "Russian",
+    "Chinese",
+    "Arabic",
+  ];
 
   const handleSearch = async (query) => {
     if (!query.trim()) return;
@@ -61,7 +74,7 @@ export default function LanguagesPage() {
 
   return (
     <div className="space-y-6 md:space-y-12 my-12">
-      {/* Hero Section (unchanged) */}
+      {/* Hero Section */}
       <div className="relative overflow-hidden h-[80vh] md:h-[60vh] grid place-items-center">
         <div className="absolute top-0 left-0 w-full h-full opacity-10">
           <div className="absolute top-10 left-[10%] animate-pulse">
@@ -117,13 +130,16 @@ export default function LanguagesPage() {
       </div>
 
       {/* Search Section */}
-      <div className="max-w-2xl mx-auto px-4">
+      <div className="mx-auto px-4 space-y-6 ">
         <div>
-          <h2 className="text-2xl font-semibold mb-5 text-center">
+          <h2 className="text-2xl font-semibold text-center">
             Search by Language
           </h2>
         </div>
-        <form onSubmit={handleSubmit} className="relative">
+        <form
+          onSubmit={handleSubmit}
+          className="relative max-w-2xl mx-auto mb-8"
+        >
           <input
             type="text"
             name="searchInput"
@@ -143,6 +159,23 @@ export default function LanguagesPage() {
             <Search className="h-5 w-5 text-white" />
           </button>
         </form>
+        <Card className={"max-w-3xl mx-auto gap-3"}>
+          <CardHeader>Filter by Language name</CardHeader>
+          <CardContent className="flex flex-wrap gap-2">
+            {languages.map((lang, index) => (
+              <Badge
+                key={index}
+                variant={"outline"}
+                onClick={() => handleSearch(lang)}
+                className={
+                  "cursor-pointer hover:bg-primary hover:text-primary-foreground transition-colors py-1.5"
+                }
+              >
+                {lang}
+              </Badge>
+            ))}
+          </CardContent>
+        </Card>
       </div>
 
       <CountryCardGrid

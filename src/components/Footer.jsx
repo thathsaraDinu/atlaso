@@ -1,5 +1,6 @@
 import { Github, Heart, Mail } from "lucide-react";
 import { Separator } from "@/components/ui/separator";
+import React from "react";
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
@@ -8,10 +9,10 @@ export function Footer() {
     <footer className="bg-muted/40 border-t">
       <div className="container mx-auto px-4 md:px-6 py-8 md:py-12">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-          <div className="md:col-span-2">
+          <div className="md:col-span-2 max-w-md">
             <div className="flex flex-col space-y-3">
               <h3 className="text-lg font-semibold">Atlaso</h3>
-              <p className="text-sm text-muted-foreground max-w-lg">
+              <p className="text-sm text-muted-foreground ">
                 Discover detailed information about countries around the world
                 including population, area, languages, currencies, and more.
               </p>
@@ -38,7 +39,7 @@ export function Footer() {
                   rel="noopener noreferrer"
                   className="text-sm text-muted-foreground hover:text-primary transition-colors"
                 >
-                  World Bank Data
+                  World Bank
                 </a>
               </li>
               <li>
@@ -92,21 +93,16 @@ export function Footer() {
 
         <div className="flex flex-col md:flex-row justify-between items-center">
           <p className="text-xs text-muted-foreground">
-            &copy; {currentYear} World Explorer. All rights reserved.
+            &copy; {currentYear} Atlaso. All rights reserved.
           </p>
-          <div className="flex gap-4 mt-4 md:mt-0">
-            <a
-              href="#"
-              className="text-xs text-muted-foreground hover:text-primary transition-colors"
-            >
-              Terms of Service
-            </a>
-            <a
-              href="#"
-              className="text-xs text-muted-foreground hover:text-primary transition-colors"
-            >
-              Privacy Policy
-            </a>
+          <div className="mt-4 text-xs text-muted-foreground text-center md:text-left">
+            <p>
+              Built with{" "}
+              <span className="text-red-500">
+                <Heart size={12} className="inline fill-current" />
+              </span>{" "}
+              by the Thathsara Dinuwan.
+            </p>
           </div>
         </div>
       </div>
