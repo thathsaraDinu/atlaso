@@ -140,7 +140,7 @@ export default function CurrencyPage() {
             border border-blue-100 dark:border-white/20 
             shadow-md dark:shadow-none
             focus:outline-none focus:ring-2 focus:ring-blue-400"
-            placeholder="Search for a language..."
+            placeholder="Search for a currency..."
             defaultValue={searchState.searchQuery}
           />
           <button

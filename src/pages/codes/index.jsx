@@ -16,6 +16,7 @@ import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import CountryCardGrid from "@/components/CountryCardGrid";
 import CountriesService from "@/services/countriesService";
+import { Card, CardContent, CardHeader } from "@/components/ui/card";
 
 const popularCountries = [
   { code: "us", name: "United States" },
@@ -171,14 +172,16 @@ export default function CountrySearchByCodes() {
         </div>
       </div>
 
-      <div className="container mx-auto px-4">
+      <div className="container mx-auto px-4 space-y-6">
         {/* Quick search section */}
-        <div className="bg-card border rounded-lg p-4 mb-8">
-          <h2 className="font-medium mb-2 flex items-center">
-            <Search className="h-4 w-4 mr-2 text-muted-foreground" />
-            Try these popular country codes:
-          </h2>
-          <div className="flex flex-wrap gap-2">
+        <Card className="gap-3 max-w-3xl mx-auto">
+          <CardHeader>
+            <div className="flex items-center">
+              <Search className="h-4 w-4 mr-2 text-muted-foreground" />
+              <span>Try these popular country codes:</span>
+            </div>
+          </CardHeader>
+          <CardContent className="flex flex-wrap gap-2">
             {popularCountries.map((country) => (
               <Badge
                 key={country.code}
@@ -189,10 +192,10 @@ export default function CountrySearchByCodes() {
                 {country.code.toUpperCase()} - {country.name}
               </Badge>
             ))}
-          </div>
-        </div>
+          </CardContent>
+        </Card>
 
-        <div className="mb-8">
+        <div className="mb-8 max-w-2xl mx-auto">
           <div className="flex gap-2 mb-4">
             <Input
               placeholder="Enter country code (e.g., us, ca, gb)"
@@ -220,7 +223,7 @@ export default function CountrySearchByCodes() {
                   <Badge
                     key={code}
                     variant="secondary"
-                    className="flex items-center gap-1"
+                    className="flex items-center gap-1 bg-primary"
                   >
                     {code.toUpperCase()}
                     <button
