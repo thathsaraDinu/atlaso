@@ -2,7 +2,6 @@ import js from "@eslint/js";
 import globals from "globals";
 import reactHooks from "eslint-plugin-react-hooks";
 import reactRefresh from "eslint-plugin-react-refresh";
-import vitest from "eslint-plugin-vitest";
 
 export default [
   { ignores: ["dist"] },
@@ -20,7 +19,17 @@ export default [
     plugins: {
       "react-hooks": reactHooks,
       "react-refresh": reactRefresh,
-      vitest,
+    },
+    globals: {
+      vi: "readonly",
+      expect: "readonly",
+      test: "readonly",
+      describe: "readonly",
+      beforeEach: "readonly",
+      beforeAll: "readonly",
+      afterEach: "readonly",
+      afterAll: "readonly",
+      it: "readonly",
     },
     rules: {
       ...js.configs.recommended.rules,
@@ -30,8 +39,6 @@ export default [
         "warn",
         { allowConstantExport: true },
       ],
-      ...vitest.configs.recommended.rules, // you can also use vitest.configs.all.rules to enable all rules
-      "vitest/max-nested-describe": ["error", { max: 3 }],
     },
   },
 ];
