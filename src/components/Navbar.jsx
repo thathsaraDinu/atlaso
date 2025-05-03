@@ -120,7 +120,7 @@ export function Navbar() {
               to={item.path}
               className={`relative inline-flex flex-col items-center px-3 py-2 text-base font-medium transition-colors group
         ${
-          isActive(item.path) ? "text-primary" : "text-white hover:text-primary"
+          isActive(item.path) ? "text-primary" : "dark:text-white text-black hover:text-primary"
         }`}
             >
               {item.label}
