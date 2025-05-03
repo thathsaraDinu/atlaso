@@ -17,7 +17,7 @@ describe("CurrencyPage", () => {
   test("renders input and heading", () => {
     render(<CurrencyPage />);
     expect(
-      screen.getByPlaceholderText("Search for a language...")
+      screen.getByPlaceholderText("Search for a currency...")
     ).toBeInTheDocument();
     expect(screen.getByText("Currency Explorer")).toBeInTheDocument();
   });
@@ -36,7 +36,7 @@ describe("CurrencyPage", () => {
     );
 
     render(<CurrencyPage />);
-    const input = screen.getByPlaceholderText("Search for a language...");
+    const input = screen.getByPlaceholderText("Search for a currency...");
     fireEvent.change(input, { target: { value: "usd" } });
 
     fireEvent.submit(input.closest("form"));
@@ -50,7 +50,7 @@ describe("CurrencyPage", () => {
     CountriesService.getCountriesByCurrency.mockRejectedValueOnce("Not Found");
 
     render(<CurrencyPage />);
-    const input = screen.getByPlaceholderText("Search for a language...");
+    const input = screen.getByPlaceholderText("Search for a currency...");
     fireEvent.change(input, { target: { value: "xyz" } });
 
     fireEvent.submit(input.closest("form"));
@@ -66,7 +66,7 @@ describe("CurrencyPage", () => {
     );
 
     render(<CurrencyPage />);
-    const input = screen.getByPlaceholderText("Search for a language...");
+    const input = screen.getByPlaceholderText("Search for a currency...");
     fireEvent.change(input, { target: { value: "eur" } });
 
     fireEvent.submit(input.closest("form"));
@@ -80,7 +80,7 @@ describe("CurrencyPage", () => {
 
   test("does not call API if input is empty", () => {
     render(<CurrencyPage />);
-    const input = screen.getByPlaceholderText("Search for a language...");
+    const input = screen.getByPlaceholderText("Search for a currency...");
     fireEvent.change(input, { target: { value: "   " } });
 
     fireEvent.submit(input.closest("form"));
