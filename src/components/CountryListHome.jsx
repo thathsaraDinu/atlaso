@@ -115,17 +115,6 @@ export function CountryList({ searchTerm }) {
         transition={{ delay: 1.2, duration: 0.8 }}
         className="flex flex-col md:flex-row justify-between items-center mb-6 gap-4 "
       >
-        <div className="text-sm text-muted-foreground">
-          Showing{" "}
-          {searchTerm ? (
-            <span className="font-medium">results for "{searchTerm}"</span>
-          ) : (
-            <>
-              <span className="font-medium">{countries.length} </span>
-              <span>countries</span>
-            </>
-          )}
-        </div>
         <div className="flex items-center flex-wrap justify-center gap-4">
           <RegionFilter
             selectedRegion={selectedRegion}

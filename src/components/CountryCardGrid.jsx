@@ -46,9 +46,7 @@ export default function CountryCardGrid({
 
   if (countries?.length === 0) {
     return (
-      <div
-        className="flex flex-col items-center justify-center py-16 text-center container mx-auto"
-      >
+      <div className="flex flex-col items-center justify-center py-16 text-center container mx-auto">
         <Globe2 className="h-16 w-16 text-muted-foreground mb-4" />
         <h2 className="text-2xl font-bold">No countries found</h2>
         <p className="text-muted-foreground mt-2">
@@ -61,7 +59,17 @@ export default function CountryCardGrid({
   }
 
   return (
-    <div>
+    <div className="container mx-auto space-y-6">
+      <div className="text-sm text-muted-foreground">
+        {countries.length > 0 && (
+          <>
+            <span>
+              Showing {countries.length} result{countries.length != 1 && "s"}{" "}
+            </span>
+            {searchTerm && <span>for "{searchTerm}"</span>}
+          </>
+        )}
+      </div>
       <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 px-4">
         {countries?.map((country, index) => (
           <button
@@ -72,7 +80,6 @@ export default function CountryCardGrid({
             <CountryCard key={country.cca3} country={country} index={index} />
           </button>
         ))}
-        {/* Pass the countries data to the dialog */}
       </div>{" "}
       <CountryDetailDialog
         country={selectedCountry}

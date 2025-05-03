@@ -142,9 +142,7 @@ export function CountryDetailDialog({ country, open, onOpenChange }) {
         </div>
 
         {/* Main Content */}
-        <div
-          className="p-6 overflow-y-auto"
-        >
+        <div className="p-6 overflow-y-auto">
           <Tabs
             defaultValue="overview"
             value={activeTab}
@@ -152,10 +150,18 @@ export function CountryDetailDialog({ country, open, onOpenChange }) {
             className="w-full"
           >
             <TabsList className="grid grid-cols-4 mb-6">
-              <TabsTrigger value="overview">Overview</TabsTrigger>
-              <TabsTrigger value="geography">Geography</TabsTrigger>
-              <TabsTrigger value="culture">Culture</TabsTrigger>
-              <TabsTrigger value="codes">Codes</TabsTrigger>
+              <TabsTrigger className="cursor-pointer" value="overview">
+                Overview
+              </TabsTrigger>
+              <TabsTrigger className="cursor-pointer" value="geography">
+                Geography
+              </TabsTrigger>
+              <TabsTrigger className="cursor-pointer" value="culture">
+                Culture
+              </TabsTrigger>
+              <TabsTrigger className="cursor-pointer" value="codes">
+                Codes
+              </TabsTrigger>
             </TabsList>
 
             <TabsContent value="overview" className="space-y-6 ">
@@ -172,7 +178,7 @@ export function CountryDetailDialog({ country, open, onOpenChange }) {
                           <Globe className="h-4 w-4 text-muted-foreground" />
                           <span>Continent</span>
                         </div>
-                        <span className="font-medium">
+                        <span className="font-medium text-end">
                           {country.continents
                             ? country.continents.join(", ")
                             : "N/A"}
@@ -209,7 +215,7 @@ export function CountryDetailDialog({ country, open, onOpenChange }) {
                           <Info className="h-4 w-4 text-muted-foreground" />
                           <span>Independent</span>
                         </div>
-                        <span className="font-medium">
+                        <span className="font-medium text-end">
                           {country.independent === true ? (
                             <Check className="h-4 w-4 text-green-500" />
                           ) : country.independent === false ? (
@@ -225,7 +231,7 @@ export function CountryDetailDialog({ country, open, onOpenChange }) {
                           <Globe className="h-4 w-4 text-muted-foreground" />
                           <span>UN Member</span>
                         </div>
-                        <span className="font-medium">
+                        <span className="font-medium text-end">
                           {country.unMember === true ? (
                             <Check className="h-4 w-4 text-green-500" />
                           ) : country.unMember === false ? (
@@ -241,7 +247,7 @@ export function CountryDetailDialog({ country, open, onOpenChange }) {
                           <MapPin className="h-4 w-4 text-muted-foreground" />
                           <span>Landlocked</span>
                         </div>
-                        <span className="font-medium">
+                        <span className="font-medium text-end">
                           {country.landlocked === true ? (
                             <Check className="h-4 w-4 text-green-500" />
                           ) : country.landlocked === false ? (
@@ -337,7 +343,7 @@ export function CountryDetailDialog({ country, open, onOpenChange }) {
                           <MapPin className="h-4 w-4 text-muted-foreground" />
                           <span>Latitude/Longitude</span>
                         </div>
-                        <span className="font-medium">
+                        <span className="font-medium text-end">
                           {country.latlng
                             ? `${country.latlng[0]}, ${country.latlng[1]}`
                             : "N/A"}
@@ -349,7 +355,7 @@ export function CountryDetailDialog({ country, open, onOpenChange }) {
                           <Globe className="h-4 w-4 text-muted-foreground" />
                           <span>Region</span>
                         </div>
-                        <span className="font-medium">
+                        <span className="font-medium text-end">
                           {country.region || "N/A"}
                         </span>
                       </div>
@@ -359,7 +365,7 @@ export function CountryDetailDialog({ country, open, onOpenChange }) {
                           <Globe className="h-4 w-4 text-muted-foreground" />
                           <span>Subregion</span>
                         </div>
-                        <span className="font-medium">
+                        <span className="font-medium text-end">
                           {country.subregion || "N/A"}
                         </span>
                       </div>
@@ -454,7 +460,7 @@ export function CountryDetailDialog({ country, open, onOpenChange }) {
                               <span className="text-muted-foreground">
                                 {lang.toUpperCase()}
                               </span>
-                              <span className="font-medium">
+                              <span className="font-medium text-end">
                                 {value.m} (m) / {value.f} (f)
                               </span>
                             </div>
@@ -481,7 +487,7 @@ export function CountryDetailDialog({ country, open, onOpenChange }) {
                           <Flag className="h-4 w-4 text-muted-foreground" />
                           <span>ISO Alpha-2</span>
                         </div>
-                        <span className="font-medium">
+                        <span className="font-medium text-end">
                           {country.cca2 || "N/A"}
                         </span>
                       </div>
@@ -491,7 +497,7 @@ export function CountryDetailDialog({ country, open, onOpenChange }) {
                           <Flag className="h-4 w-4 text-muted-foreground" />
                           <span>ISO Alpha-3</span>
                         </div>
-                        <span className="font-medium">
+                        <span className="font-medium text-end">
                           {country.cca3 || "N/A"}
                         </span>
                       </div>
@@ -501,7 +507,7 @@ export function CountryDetailDialog({ country, open, onOpenChange }) {
                           <Flag className="h-4 w-4 text-muted-foreground" />
                           <span>ISO Numeric</span>
                         </div>
-                        <span className="font-medium">
+                        <span className="font-medium text-end">
                           {country.ccn3 || "N/A"}
                         </span>
                       </div>
@@ -511,7 +517,7 @@ export function CountryDetailDialog({ country, open, onOpenChange }) {
                           <Building className="h-4 w-4 text-muted-foreground" />
                           <span>Top-level domain</span>
                         </div>
-                        <span className="font-medium">
+                        <span className="font-medium text-end">
                           {country.tld ? country.tld.join(", ") : "N/A"}
                         </span>
                       </div>
@@ -529,7 +535,7 @@ export function CountryDetailDialog({ country, open, onOpenChange }) {
                         <span className="text-muted-foreground">
                           Calling Code
                         </span>
-                        <span className="font-medium">
+                        <span className="font-medium text-end">
                           {country.idd?.root && country.idd?.suffixes
                             ? `${country.idd.root}${country.idd.suffixes[0]}`
                             : "N/A"}
@@ -581,7 +587,7 @@ export function CountryDetailDialog({ country, open, onOpenChange }) {
                                 <span className="text-muted-foreground">
                                   {lang.toUpperCase()}
                                 </span>
-                                <span className="font-medium">
+                                <span className="font-medium text-end">
                                   {value.common}
                                 </span>
                               </div>
