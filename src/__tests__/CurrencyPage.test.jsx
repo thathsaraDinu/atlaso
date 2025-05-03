@@ -1,5 +1,3 @@
-// __tests__/CurrencyPage.test.jsx
-
 import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 import CountriesService from "@/services/countriesService";
 import CurrencyPage from "@/pages/currency-page";
