@@ -8,7 +8,7 @@ A **React + Vite** application to explore country data using the [REST Countries
 - 🛠️ **Development/Testing:** [atlaso-dev.vercel.app](https://atlaso-dev.vercel.app)
 
 ## ✨ Features
-- 🔍 Search countries by name, region, language, or currency
+- 🔍 Search countries by name, region, language, country codes or currency
 - 🌐 View detailed country information (flag, capital, population, area, etc.)
 - 🔄 Filter by regions, languages, and more
 - 🔐 Firebase Authentication (Login / Signup)
