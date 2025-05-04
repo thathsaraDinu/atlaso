@@ -9,8 +9,8 @@ import { Toaster } from "sonner";
 
 function App() {
   return (
-    <AuthProvider>
-      <ThemeProvider>
+    <ThemeProvider>
+      <AuthProvider>
         <Toaster richColors position="bottom-right" />
         <Router>
           <ScrollToTop />
@@ -18,8 +18,8 @@ function App() {
             <AppRoutes />
           </Layout>
         </Router>
-      </ThemeProvider>
-    </AuthProvider>
+      </AuthProvider>
+    </ThemeProvider>
   );
 }
 
