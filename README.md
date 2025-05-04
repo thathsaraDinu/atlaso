@@ -1,8 +1,11 @@
 # 🌍 Atlaso - React Web Application Using REST Countries API
 
-🔗 **Live Demo:** [atlaso.vercel.app](https://atlaso.vercel.app)
-
 A **React + Vite** application to explore country data using the [REST Countries API](https://restcountries.com). Features powerful filters, sleek UI components, and Firebase authentication.
+
+## 🌐 Deployment
+
+- 🔗 **Live Production (Hosted Application):** [atlaso.vercel.app](https://atlaso.vercel.app)
+- 🛠️ **Development/Testing:** [atlaso-dev.vercel.app](https://atlaso-dev.vercel.app)
 
 ## ✨ Features
 - 🔍 Search countries by name, region, language, or currency
@@ -13,7 +16,7 @@ A **React + Vite** application to explore country data using the [REST Countries
 
 ## 🚀 Tech Stack
 - **React** (with **Vite**)
-- **TypeScript**
+- **JavaScript**
 - **Firebase Auth**
 - **ShadCN UI**
 - **Tailwind CSS**
