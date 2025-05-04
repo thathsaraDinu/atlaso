@@ -54,22 +54,22 @@ export function Navbar() {
 
   const authNavItems = [
     {
-      path: "/filters",
+      path: "/filter",
       label: "Filter",
       icon: <LayoutDashboard className="h-4 w-4 mr-2" />,
     },
     {
-      path: "/codes",
+      path: "/code",
       label: "Code",
       icon: <Code className="h-4 w-4 mr-2" />,
     },
     {
-      path: "/languages",
+      path: "/language",
       label: "Language",
       icon: <Languages className="h-4 w-4 mr-2" />,
     },
     {
-      path: "/currencies",
+      path: "/currency",
       label: "Currency",
       icon: <Coins className="h-4 w-4 mr-2" />,
     },

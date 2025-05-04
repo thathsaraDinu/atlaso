@@ -90,7 +90,7 @@ export function Hero({ setSearchTerm }) {
                 </Button>
 
                 <Link
-                  to="/compare"
+                  to="/filter"
                   className="border-blue-200 bg-white/80 backdrop-blur-sm cursor-pointer
                   hover:bg-blue-50 hover:border-blue-300
                   dark:border-white/20 dark:bg-white/5 dark:backdrop-blur-md 
@@ -100,7 +100,7 @@ export function Hero({ setSearchTerm }) {
                   shadow-lg shadow-blue-100 dark:shadow-none"
                 >
                   <Search className="h-5 w-5" />
-                  Compare Countries
+                  Filter Countries
                 </Link>
               </motion.div>
             </>

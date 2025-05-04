@@ -48,7 +48,7 @@ const AppRoutes = () => {
 
       {/* Protected Routes - only accessible when logged in */}
       <Route
-        path="/filters"
+        path="/filter"
         element={
           <ProtectedRoute>
             <FilterPage />
@@ -56,7 +56,7 @@ const AppRoutes = () => {
         }
       />
       <Route
-        path="/codes"
+        path="/code"
         element={
           <ProtectedRoute>
             <CountrySearchByCodes />
@@ -65,7 +65,7 @@ const AppRoutes = () => {
       />
 
       <Route
-        path="/languages"
+        path="/language"
         element={
           <ProtectedRoute>
             <LanguagesPage />
@@ -74,7 +74,7 @@ const AppRoutes = () => {
       />
 
       <Route
-        path="/currencies"
+        path="/currency"
         element={
           <ProtectedRoute>
             <CurrencyPage />
