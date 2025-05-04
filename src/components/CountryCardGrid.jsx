@@ -21,7 +21,7 @@ export default function CountryCardGrid({
   };
   if (loading) {
     return (
-      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 container mx-auto px-4 gap-4">
+      <div className="grid grid-cols-1 xs:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 container mx-auto px-4 gap-5">
         {[...Array(12)].map((_, index) => (
           <div key={index} className="flex flex-col space-y-3">
             <Skeleton className="h-[200px] w-full rounded-md" />
@@ -70,7 +70,7 @@ export default function CountryCardGrid({
           </>
         )}
       </div>
-      <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 px-4">
+      <div className="grid grid-cols-1 xs:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-5 px-4">
         {countries?.map((country, index) => (
           <button
             key={index}
