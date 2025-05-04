@@ -9,7 +9,7 @@ const Layout = ({ children }) => {
     <div className="app-container">
       <Navbar />
       <ParticlesComponent id="particles" />
-      <main className="main-content relative h-full min-h-screen p-4 overflow-hidden">
+      <main className="main-content relative p-4 overflow-hidden">
         <GradientBackground />
 
         {/* Page content */}
