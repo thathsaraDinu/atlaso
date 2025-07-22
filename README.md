@@ -72,35 +72,3 @@ Then open **[http://localhost:5173](http://localhost:5173)** in your browser.
 | `getCountriesByLanguage(language, fields?)` | Filter by language |
 
 All service calls handle API errors gracefully and use Axios for HTTP requests.
-
-
-## 🧩 Challenges & Solutions
-
-### 🔎 Lack of Unique Identifier for Country Lookup  
-**Challenge:** The API didn’t offer a direct query endpoint like \`/country?id=xyz\`, making individual country lookups via routing difficult.  
-**Solution:** Implemented modal dialog boxes to display country details (e.g., culture, currency, codes) within the same page, maintaining user context and improving UX.
-
----
-
-### ⚠️ Error Response Handling  
-**Challenge:** The API returned generic error responses (e.g., for invalid input or unsupported parameters), which weren’t always informative.  
-**Solution:** Handled backend route errors gracefully in the frontend by showing clear, user-friendly status messages instead of relying solely on the API responses.
-
----
-
-### 📱 Responsive UI Design  
-**Challenge:** Ensuring the UI remained consistent and functional across various screen sizes.  
-**Solution:** Leveraged Tailwind CSS utility classes and regularly tested responsiveness across devices to ensure seamless layout adaptability.
-
----
-
-### 🧪 Testing Setup in Vite Project  
-**Challenge:** Integrating Jest into a Vite app required additional setup (e.g., Babel), complicating the testing process unnecessarily.  
-**Solution:** Switched to **Vitest**, which offers native Vite compatibility, faster performance, and simpler setup—ideal for this project.
-
----
-
-### 🧠 Complex API Response Structures  
-**Challenge:** The API returned large, nested, and sometimes inconsistent objects (e.g., for languages, currencies, translations), complicating data access.  
-**Solution:** Used utility functions and optional chaining to safely extract and display the required values, ensuring resilience against unexpected data shapes.
-
