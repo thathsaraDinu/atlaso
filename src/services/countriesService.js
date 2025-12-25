@@ -2,6 +2,20 @@ import axios from "axios";
 
 const API_BASE_URL = "https://restcountries.com/v3.1";
 
+// Best 10 fields for optimal API response (API limit)
+const DEFAULT_FIELDS = [
+  "name",       // Country names (common, official)
+  "flags",      // Flag images (PNG, SVG)
+  "cca2",       // 2-letter country code (for emoji flags)
+  "region",     // Geographic region
+  "population", // Population count
+  "capital",    // Capital city
+  "area",       // Area in km²
+  "languages",  // Spoken languages
+  "currencies", // Currency information
+  "maps",       // Google Maps & OpenStreetMap links
+];
+
 // Configuration for our Axios requests
 const api = axios.create({
   baseURL: API_BASE_URL,
@@ -27,7 +41,7 @@ const CountriesService = {
    * @param {Array} fields - Optional array of fields to include in response
    * @returns {Promise} - Promise with countries data
    */
-  getAllCountries: async (fields = []) => {
+  getAllCountries: async (fields = DEFAULT_FIELDS) => {
     try {
       const fieldsParam =
         fields.length > 0 ? `?fields=${fields.join(",")}` : "";
@@ -45,7 +59,11 @@ const CountriesService = {
    * @param {Array} fields - Optional array of fields to include in response
    * @returns {Promise} - Promise with matching countries
    */
-  getCountriesByName: async (name, fullText = false, fields = []) => {
+  getCountriesByName: async (
+    name,
+    fullText = false,
+    fields = DEFAULT_FIELDS
+  ) => {
     try {
       if (!name) throw new Error("Country name is required");
 
@@ -73,7 +91,7 @@ const CountriesService = {
    * @param {Array} fields - Optional array of fields to include in response
    * @returns {Promise} - Promise with countries in the region
    */
-  getCountriesByRegion: async (region, fields = []) => {
+  getCountriesByRegion: async (region, fields = DEFAULT_FIELDS) => {
     try {
       if (!region) throw new Error("Region is required");
 
@@ -96,7 +114,7 @@ const CountriesService = {
    * @param {Array} fields - Optional array of fields to include in response
    * @returns {Promise} - Promise with countries using the currency
    * */
-  getCountriesByCurrency: async (currency, fields = []) => {
+  getCountriesByCurrency: async (currency, fields = DEFAULT_FIELDS) => {
     try {
       if (!currency) throw new Error("Currency is required");
 
@@ -119,7 +137,7 @@ const CountriesService = {
    * @param {Array} fields - Optional array of fields to include in response
    * @returns {Promise} - Promise with country details
    */
-  getCountryByCode: async (code, fields = []) => {
+  getCountryByCode: async (code, fields = DEFAULT_FIELDS) => {
     try {
       if (!code) throw new Error("Country code is required");
 
@@ -142,7 +160,7 @@ const CountriesService = {
    * @param {Array} fields - Optional array of fields to include in response
    * @returns {Promise} - Promise with countries matching the codes
    */
-  getCountriesByCodes: async (codes = [], fields = []) => {
+  getCountriesByCodes: async (codes = [], fields = DEFAULT_FIELDS) => {
     try {
       if (!codes.length)
         throw new Error("At least one country code is required");
@@ -166,7 +184,7 @@ const CountriesService = {
    * @param {Array} fields - Optional array of fields to include in response
    * @returns {Promise} - Promise with countries matching the capital
    */
-  getCountriesByCapital: async (capital, fields = []) => {
+  getCountriesByCapital: async (capital, fields = DEFAULT_FIELDS) => {
     try {
       if (!capital) throw new Error("Capital name is required");
 
@@ -189,7 +207,7 @@ const CountriesService = {
    * @param {Array} fields - Optional array of fields to include in response
    * @returns {Promise} - Promise with countries using the language
    */
-  getCountriesByLanguage: async (language, fields = []) => {
+  getCountriesByLanguage: async (language, fields = DEFAULT_FIELDS) => {
     try {
       if (!language) throw new Error("Language is required");
 

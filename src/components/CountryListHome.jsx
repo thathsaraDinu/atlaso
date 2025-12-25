@@ -27,7 +27,6 @@ export function CountryList({ searchTerm }) {
       const response = await CountriesService.getAllCountries();
       setCountries(response);
       setLoading(false);
-      console.log(response);
     } catch (error) {
       console.error("Error fetching countries:", error);
       setLoading(false);

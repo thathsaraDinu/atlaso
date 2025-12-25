@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { Dialog, DialogContent } from "@/components/ui/dialog";
+import { useState, useEffect } from "react";
+import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -9,22 +9,21 @@ import {
   Users,
   Languages,
   Banknote,
-  Clock,
-  Phone,
-  Flag,
-  Car,
-  Building,
   Map,
-  Info,
   ExternalLink,
-  Check,
-  X,
   ChevronRight,
 } from "lucide-react";
 import { formatNumber, getCountryEmojiFlag, regionColors } from "@/lib/utils";
 
 export function CountryDetailDialog({ country, open, onOpenChange }) {
-  const [activeTab, setActiveTab] = useState("overview");
+  const [activeTab, setActiveTab] = useState("general");
+
+  // Reset to general tab when dialog opens or country changes
+  useEffect(() => {
+    if (open) {
+      setActiveTab("general");
+    }
+  }, [open, country]);
 
   if (!country) return null;
 
@@ -50,36 +49,15 @@ export function CountryDetailDialog({ country, open, onOpenChange }) {
     <span className="text-muted-foreground">No language data</span>
   );
 
-  // Format borders
-  const borders =
-    country.borders && country.borders.length > 0 ? (
-      country.borders.map((border) => (
-        <Badge key={border} variant="secondary" className="mr-1 mb-1">
-          {border}
-        </Badge>
-      ))
-    ) : (
-      <span className="text-muted-foreground">No bordering countries</span>
-    );
-
-  // Format timezones
-  const timezones =
-    country.timezones && country.timezones.length > 0 ? (
-      country.timezones.map((timezone) => (
-        <Badge key={timezone} variant="outline" className="mr-1 mb-1">
-          {timezone}
-        </Badge>
-      ))
-    ) : (
-      <span className="text-muted-foreground">No timezone data</span>
-    );
-
   // Get region color
   const regionColor = regionColors[country.region] || "bg-slate-600";
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-4xl p-0 overflow-hidden max-h-[90vh] overflow-y-auto md:max-w-2xl">
+        <DialogTitle className="sr-only">
+          {country.name.common} - Country Details
+        </DialogTitle>
         {/* Hero Section with Flag Background */}
         <div
           className="relative h-48 overflow-hidden"
@@ -104,14 +82,6 @@ export function CountryDetailDialog({ country, open, onOpenChange }) {
               <Badge className={`${regionColor} border-none text-white`}>
                 {country.region}
               </Badge>
-              {country.subregion && (
-                <Badge
-                  variant="outline"
-                  className="text-white border-white/30 bg-white/10"
-                >
-                  {country.subregion}
-                </Badge>
-              )}
             </div>
           </div>
         </div>
@@ -144,117 +114,70 @@ export function CountryDetailDialog({ country, open, onOpenChange }) {
         {/* Main Content */}
         <div className="p-6 overflow-y-auto">
           <Tabs
-            defaultValue="overview"
+            defaultValue="general"
             value={activeTab}
             onValueChange={setActiveTab}
             className="w-full"
           >
-            <TabsList className="grid grid-cols-4 mb-6">
-              <TabsTrigger className="cursor-pointer" value="overview">
-                Overview
-              </TabsTrigger>
-              <TabsTrigger className="cursor-pointer" value="geography">
-                Geography
+            <TabsList className="grid grid-cols-2 mb-6">
+              <TabsTrigger className="cursor-pointer" value="general">
+                General Info
               </TabsTrigger>
               <TabsTrigger className="cursor-pointer" value="culture">
-                Culture
-              </TabsTrigger>
-              <TabsTrigger className="cursor-pointer" value="codes">
-                Codes
+                Culture & Economy
               </TabsTrigger>
             </TabsList>
 
-            <TabsContent value="overview" className="space-y-6 ">
+            <TabsContent value="general" className="space-y-6">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {/* Left Column */}
                 <div className="space-y-6">
                   <div className="rounded-lg border overflow-hidden">
                     <div className="bg-muted px-4 py-2 font-medium">
-                      Basic Information
+                      Location
                     </div>
                     <div className="p-4 space-y-3">
                       <div className="flex justify-between items-center">
                         <div className="flex items-center gap-2">
                           <Globe className="h-4 w-4 text-muted-foreground" />
-                          <span>Continent</span>
+                          <span>Region</span>
                         </div>
                         <span className="font-medium text-end">
-                          {country.continents
-                            ? country.continents.join(", ")
-                            : "N/A"}
-                        </span>
-                      </div>
-
-                      <div className="flex justify-between items-center">
-                        <div className="flex items-center gap-2">
-                          <Car className="h-4 w-4 text-muted-foreground" />
-                          <span>Drives on</span>
-                        </div>
-                        <span className="font-medium capitalize">
-                          {country.car?.side || "N/A"}
-                        </span>
-                      </div>
-
-                      <div className="flex justify-between items-center">
-                        <div className="flex items-center gap-2">
-                          <Clock className="h-4 w-4 text-muted-foreground" />
-                          <span>Week starts on</span>
-                        </div>
-                        <span className="font-medium capitalize">
-                          {country.startOfWeek || "N/A"}
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="rounded-lg border overflow-hidden">
-                    <div className="bg-muted px-4 py-2 font-medium">Status</div>
-                    <div className="p-4 space-y-3">
-                      <div className="flex justify-between items-center">
-                        <div className="flex items-center gap-2">
-                          <Info className="h-4 w-4 text-muted-foreground" />
-                          <span>Independent</span>
-                        </div>
-                        <span className="font-medium text-end">
-                          {country.independent === true ? (
-                            <Check className="h-4 w-4 text-green-500" />
-                          ) : country.independent === false ? (
-                            <X className="h-4 w-4 text-red-500" />
-                          ) : (
-                            "N/A"
-                          )}
-                        </span>
-                      </div>
-
-                      <div className="flex justify-between items-center">
-                        <div className="flex items-center gap-2">
-                          <Globe className="h-4 w-4 text-muted-foreground" />
-                          <span>UN Member</span>
-                        </div>
-                        <span className="font-medium text-end">
-                          {country.unMember === true ? (
-                            <Check className="h-4 w-4 text-green-500" />
-                          ) : country.unMember === false ? (
-                            <X className="h-4 w-4 text-red-500" />
-                          ) : (
-                            "N/A"
-                          )}
+                          {country.region || "N/A"}
                         </span>
                       </div>
 
                       <div className="flex justify-between items-center">
                         <div className="flex items-center gap-2">
                           <MapPin className="h-4 w-4 text-muted-foreground" />
-                          <span>Landlocked</span>
+                          <span>Capital</span>
                         </div>
                         <span className="font-medium text-end">
-                          {country.landlocked === true ? (
-                            <Check className="h-4 w-4 text-green-500" />
-                          ) : country.landlocked === false ? (
-                            <X className="h-4 w-4 text-red-500" />
-                          ) : (
-                            "N/A"
-                          )}
+                          {country.capital && country.capital.length > 0
+                            ? country.capital[0]
+                            : "N/A"}
+                        </span>
+                      </div>
+
+                      <div className="flex justify-between items-center">
+                        <div className="flex items-center gap-2">
+                          <Map className="h-4 w-4 text-muted-foreground" />
+                          <span>Area</span>
+                        </div>
+                        <span className="font-medium text-end">
+                          {country.area
+                            ? `${formatNumber(country.area)} km²`
+                            : "N/A"}
+                        </span>
+                      </div>
+
+                      <div className="flex justify-between items-center">
+                        <div className="flex items-center gap-2">
+                          <Users className="h-4 w-4 text-muted-foreground" />
+                          <span>Population</span>
+                        </div>
+                        <span className="font-medium text-end">
+                          {formatNumber(country.population)}
                         </span>
                       </div>
                     </div>
@@ -263,29 +186,13 @@ export function CountryDetailDialog({ country, open, onOpenChange }) {
 
                 {/* Right Column */}
                 <div className="space-y-6">
-                  {/* Coat of Arms */}
-                  {country.coatOfArms && country.coatOfArms.svg && (
-                    <div className="rounded-lg border overflow-hidden">
-                      <div className="bg-muted px-4 py-2 font-medium">
-                        Coat of Arms
-                      </div>
-                      <div className="p-4 flex items-center justify-center bg-muted/10 h-48">
-                        <img
-                          src={country.coatOfArms.svg || "/placeholder.svg"}
-                          alt={`Coat of Arms of ${country.name.common}`}
-                          className="max-h-full max-w-full object-contain"
-                        />
-                      </div>
-                    </div>
-                  )}
-
                   {/* Maps */}
                   {country.maps &&
                     (country.maps.googleMaps ||
                       country.maps.openStreetMaps) && (
                       <div className="rounded-lg border overflow-hidden">
                         <div className="bg-muted px-4 py-2 font-medium">
-                          Maps
+                          Maps & Links
                         </div>
                         <div className="p-4 space-y-2">
                           {country.maps.googleMaps && (
@@ -325,84 +232,19 @@ export function CountryDetailDialog({ country, open, onOpenChange }) {
                         </div>
                       </div>
                     )}
-                </div>
-              </div>
-            </TabsContent>
 
-            <TabsContent value="geography" className="space-y-6">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                {/* Left Column */}
-                <div className="space-y-6">
                   <div className="rounded-lg border overflow-hidden">
                     <div className="bg-muted px-4 py-2 font-medium">
-                      Location
+                      Country Code
                     </div>
                     <div className="p-4 space-y-3">
                       <div className="flex justify-between items-center">
-                        <div className="flex items-center gap-2">
-                          <MapPin className="h-4 w-4 text-muted-foreground" />
-                          <span>Latitude/Longitude</span>
-                        </div>
+                        <span className="text-muted-foreground">ISO Code</span>
                         <span className="font-medium text-end">
-                          {country.latlng
-                            ? `${country.latlng[0]}, ${country.latlng[1]}`
-                            : "N/A"}
-                        </span>
-                      </div>
-
-                      <div className="flex justify-between items-center">
-                        <div className="flex items-center gap-2">
-                          <Globe className="h-4 w-4 text-muted-foreground" />
-                          <span>Region</span>
-                        </div>
-                        <span className="font-medium text-end">
-                          {country.region || "N/A"}
-                        </span>
-                      </div>
-
-                      <div className="flex justify-between items-center">
-                        <div className="flex items-center gap-2">
-                          <Globe className="h-4 w-4 text-muted-foreground" />
-                          <span>Subregion</span>
-                        </div>
-                        <span className="font-medium text-end">
-                          {country.subregion || "N/A"}
+                          {country.cca2 || "N/A"}
                         </span>
                       </div>
                     </div>
-                  </div>
-
-                  {/* Borders */}
-                  <div className="rounded-lg border overflow-hidden">
-                    <div className="bg-muted px-4 py-2 font-medium">
-                      Borders
-                    </div>
-                    <div className="p-4">
-                      <div className="flex flex-wrap">{borders}</div>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Right Column - Map Preview */}
-                <div className="rounded-lg border overflow-hidden h-full">
-                  <div className="bg-muted px-4 py-2 font-medium">
-                    Map Preview
-                  </div>
-                  <div className="h-[300px] bg-muted/10 flex items-center justify-center p-4">
-                    {country.latlng ? (
-                      <iframe
-                        title={`Map of ${country.name.common}`}
-                        width="100%"
-                        height="100%"
-                        frameBorder="0"
-                        src={`https://www.google.com/maps/embed/v1/place?key=AIzaSyBFw0Qbyq9zTFTd-tUY6dZWTgaQzuU17R8&q=${country.name.common}&center=${country.latlng[0]},${country.latlng[1]}&zoom=5`}
-                        allowFullScreen
-                      />
-                    ) : (
-                      <div className="text-muted-foreground">
-                        Map preview not available
-                      </div>
-                    )}
                   </div>
                 </div>
               </div>
@@ -421,7 +263,10 @@ export function CountryDetailDialog({ country, open, onOpenChange }) {
                       <div className="flex flex-wrap">{languages}</div>
                     </div>
                   </div>
+                </div>
 
+                {/* Right Column */}
+                <div className="space-y-6">
                   <div className="rounded-lg border overflow-hidden">
                     <div className="bg-muted px-4 py-2 font-medium flex items-center">
                       <Banknote className="h-4 w-4 mr-2" />
@@ -431,177 +276,6 @@ export function CountryDetailDialog({ country, open, onOpenChange }) {
                       <div className="flex flex-wrap">{currencies}</div>
                     </div>
                   </div>
-                </div>
-
-                {/* Right Column */}
-                <div className="space-y-6">
-                  <div className="rounded-lg border overflow-hidden">
-                    <div className="bg-muted px-4 py-2 font-medium flex items-center">
-                      <Clock className="h-4 w-4 mr-2" />
-                      Timezones
-                    </div>
-                    <div className="p-4">
-                      <div className="flex flex-wrap">{timezones}</div>
-                    </div>
-                  </div>
-
-                  {country.demonyms && (
-                    <div className="rounded-lg border overflow-hidden">
-                      <div className="bg-muted px-4 py-2 font-medium">
-                        Demonyms
-                      </div>
-                      <div className="p-4 space-y-3">
-                        {Object.entries(country.demonyms).map(
-                          ([lang, value]) => (
-                            <div
-                              key={lang}
-                              className="flex justify-between items-center"
-                            >
-                              <span className="text-muted-foreground">
-                                {lang.toUpperCase()}
-                              </span>
-                              <span className="font-medium text-end">
-                                {value.m} (m) / {value.f} (f)
-                              </span>
-                            </div>
-                          )
-                        )}
-                      </div>
-                    </div>
-                  )}
-                </div>
-              </div>
-            </TabsContent>
-
-            <TabsContent value="codes" className="space-y-6">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                {/* Left Column */}
-                <div className="space-y-6">
-                  <div className="rounded-lg border overflow-hidden">
-                    <div className="bg-muted px-4 py-2 font-medium">
-                      Country Codes
-                    </div>
-                    <div className="p-4 space-y-3">
-                      <div className="flex justify-between items-center">
-                        <div className="flex items-center gap-2">
-                          <Flag className="h-4 w-4 text-muted-foreground" />
-                          <span>ISO Alpha-2</span>
-                        </div>
-                        <span className="font-medium text-end">
-                          {country.cca2 || "N/A"}
-                        </span>
-                      </div>
-
-                      <div className="flex justify-between items-center">
-                        <div className="flex items-center gap-2">
-                          <Flag className="h-4 w-4 text-muted-foreground" />
-                          <span>ISO Alpha-3</span>
-                        </div>
-                        <span className="font-medium text-end">
-                          {country.cca3 || "N/A"}
-                        </span>
-                      </div>
-
-                      <div className="flex justify-between items-center">
-                        <div className="flex items-center gap-2">
-                          <Flag className="h-4 w-4 text-muted-foreground" />
-                          <span>ISO Numeric</span>
-                        </div>
-                        <span className="font-medium text-end">
-                          {country.ccn3 || "N/A"}
-                        </span>
-                      </div>
-
-                      <div className="flex justify-between items-center">
-                        <div className="flex items-center gap-2">
-                          <Building className="h-4 w-4 text-muted-foreground" />
-                          <span>Top-level domain</span>
-                        </div>
-                        <span className="font-medium text-end">
-                          {country.tld ? country.tld.join(", ") : "N/A"}
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Phone codes */}
-                  <div className="rounded-lg border overflow-hidden">
-                    <div className="bg-muted px-4 py-2 font-medium flex items-center">
-                      <Phone className="h-4 w-4 mr-2" />
-                      Phone Codes
-                    </div>
-                    <div className="p-4 space-y-3">
-                      <div className="flex justify-between items-center">
-                        <span className="text-muted-foreground">
-                          Calling Code
-                        </span>
-                        <span className="font-medium text-end">
-                          {country.idd?.root && country.idd?.suffixes
-                            ? `${country.idd.root}${country.idd.suffixes[0]}`
-                            : "N/A"}
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Right Column */}
-                <div className="space-y-6">
-                  {/* Alternative Spellings */}
-                  {country.altSpellings && country.altSpellings.length > 0 && (
-                    <div className="rounded-lg border overflow-hidden">
-                      <div className="bg-muted px-4 py-2 font-medium">
-                        Alternative Spellings
-                      </div>
-                      <div className="p-4">
-                        <div className="flex flex-wrap">
-                          {country.altSpellings.map((spelling) => (
-                            <Badge
-                              key={spelling}
-                              variant="outline"
-                              className="mr-1 mb-1"
-                            >
-                              {spelling}
-                            </Badge>
-                          ))}
-                        </div>
-                      </div>
-                    </div>
-                  )}
-
-                  {/* Translations */}
-                  {country.translations && (
-                    <div className="rounded-lg border overflow-hidden">
-                      <div className="bg-muted px-4 py-2 font-medium">
-                        Translations
-                      </div>
-                      <div className="p-4 max-h-[300px] overflow-y-auto">
-                        <div className="space-y-2">
-                          {Object.entries(country.translations)
-                            .slice(0, 10)
-                            .map(([lang, value]) => (
-                              <div
-                                key={lang}
-                                className="flex justify-between items-center"
-                              >
-                                <span className="text-muted-foreground">
-                                  {lang.toUpperCase()}
-                                </span>
-                                <span className="font-medium text-end">
-                                  {value.common}
-                                </span>
-                              </div>
-                            ))}
-                          {Object.keys(country.translations).length > 10 && (
-                            <div className="text-center text-sm text-muted-foreground pt-2">
-                              + {Object.keys(country.translations).length - 10}{" "}
-                              more translations
-                            </div>
-                          )}
-                        </div>
-                      </div>
-                    </div>
-                  )}
                 </div>
               </div>
             </TabsContent>
