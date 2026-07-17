@@ -1,6 +1,10 @@
 import axios from "axios";
 
-const API_BASE_URL = "https://restcountries.com/v3.1";
+// Use relative path for Vercel proxy to avoid CORS issues in production
+// Use direct API URL in development
+const API_BASE_URL = import.meta.env.PROD 
+  ? "/api/countries" 
+  : "https://restcountries.com/v3.1";
 
 // Best 10 fields for optimal API response (API limit)
 const DEFAULT_FIELDS = [
