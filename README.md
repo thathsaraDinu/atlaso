@@ -59,16 +59,22 @@ npm install  # or pnpm install
 ```
 
 ### 3️⃣ Set Up Environment Variables
-Create a `.env` file in the root directory and add your Firebase configuration:
+Create a `.env` file in the root directory and add your Firebase and REST Countries API configuration:
 
 ```env
+# Firebase Configuration
 VITE_FIREBASE_API_KEY=your_api_key
 VITE_FIREBASE_AUTH_DOMAIN=your_auth_domain
 VITE_FIREBASE_PROJECT_ID=your_project_id
 VITE_FIREBASE_STORAGE_BUCKET=your_storage_bucket
 VITE_FIREBASE_MESSAGING_SENDER_ID=your_sender_id
 VITE_FIREBASE_APP_ID=your_app_id
+
+# REST Countries API Configuration
+VITE_REST_COUNTRIES_API_KEY=your_rest_countries_api_key
 ```
+
+**Note**: You need to obtain an API key from [REST Countries API](https://restcountries.com/) to access the v5 endpoint. The API uses bearer token authentication.
 
 ### 4️⃣ Start the Development Server
 ```bash

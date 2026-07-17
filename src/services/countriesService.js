@@ -1,10 +1,9 @@
 import axios from "axios";
 
-// Use relative path for Vercel proxy to avoid CORS issues in production
-// Use direct API URL in development
-const API_BASE_URL = import.meta.env.PROD 
-  ? "/api/countries" 
-  : "https://restcountries.com/v3.1";
+// New REST Countries API v5 endpoint with authentication
+// Use direct API URL since the new API requires bearer token authentication
+const API_BASE_URL = "https://api.restcountries.com";
+const API_KEY = import.meta.env.VITE_REST_COUNTRIES_API_KEY;
 
 // Best 10 fields for optimal API response (API limit)
 const DEFAULT_FIELDS = [
@@ -20,11 +19,12 @@ const DEFAULT_FIELDS = [
   "maps",       // Google Maps & OpenStreetMap links
 ];
 
-// Configuration for our Axios requests
+// Configuration for our Axios requests with bearer token
 const api = axios.create({
   baseURL: API_BASE_URL,
   headers: {
     "Content-Type": "application/json",
+    "Authorization": `Bearer ${API_KEY}`,
   },
 });
 
@@ -48,8 +48,8 @@ const CountriesService = {
   getAllCountries: async (fields = DEFAULT_FIELDS) => {
     try {
       const fieldsParam =
-        fields.length > 0 ? `?fields=${fields.join(",")}` : "";
-      const response = await api.get(`/all${fieldsParam}`);
+        fields.length > 0 ? `&fields=${fields.join(",")}` : "";
+      const response = await api.get(`/countries/v5?q=all${fieldsParam}`);
       return response.data;
     } catch (error) {
       return handleApiError(error);
@@ -71,18 +71,9 @@ const CountriesService = {
     try {
       if (!name) throw new Error("Country name is required");
 
-      let url = `/name/${encodeURIComponent(name)}`;
-
-      // Add query parameters if needed
-      const params = [];
-      if (fullText) params.push("fullText=true");
-      if (fields.length > 0) params.push(`fields=${fields.join(",")}`);
-
-      if (params.length > 0) {
-        url += `?${params.join("&")}`;
-      }
-
-      const response = await api.get(url);
+      const fieldsParam =
+        fields.length > 0 ? `&fields=${fields.join(",")}` : "";
+      const response = await api.get(`/countries/v5?q=${encodeURIComponent(name)}${fieldsParam}`);
       return response.data;
     } catch (error) {
       return handleApiError(error);
@@ -99,13 +90,9 @@ const CountriesService = {
     try {
       if (!region) throw new Error("Region is required");
 
-      let url = `/region/${encodeURIComponent(region)}`;
-
-      if (fields.length > 0) {
-        url += `?fields=${fields.join(",")}`;
-      }
-
-      const response = await api.get(url);
+      const fieldsParam =
+        fields.length > 0 ? `&fields=${fields.join(",")}` : "";
+      const response = await api.get(`/countries/v5?q=region:${encodeURIComponent(region)}${fieldsParam}`);
       return response.data;
     } catch (error) {
       return handleApiError(error);
@@ -122,13 +109,9 @@ const CountriesService = {
     try {
       if (!currency) throw new Error("Currency is required");
 
-      let url = `/currency/${encodeURIComponent(currency)}`;
-
-      if (fields.length > 0) {
-        url += `?fields=${fields.join(",")}`;
-      }
-
-      const response = await api.get(url);
+      const fieldsParam =
+        fields.length > 0 ? `&fields=${fields.join(",")}` : "";
+      const response = await api.get(`/countries/v5?q=currency:${encodeURIComponent(currency)}${fieldsParam}`);
       return response.data;
     } catch (error) {
       return handleApiError(error);
@@ -145,13 +128,9 @@ const CountriesService = {
     try {
       if (!code) throw new Error("Country code is required");
 
-      let url = `/alpha/${encodeURIComponent(code)}`;
-
-      if (fields.length > 0) {
-        url += `?fields=${fields.join(",")}`;
-      }
-
-      const response = await api.get(url);
+      const fieldsParam =
+        fields.length > 0 ? `&fields=${fields.join(",")}` : "";
+      const response = await api.get(`/countries/v5?q=code:${encodeURIComponent(code)}${fieldsParam}`);
       return response.data;
     } catch (error) {
       return handleApiError(error);
@@ -169,13 +148,9 @@ const CountriesService = {
       if (!codes.length)
         throw new Error("At least one country code is required");
 
-      let url = `/alpha?codes=${codes.join(",")}`;
-
-      if (fields.length > 0) {
-        url += `&fields=${fields.join(",")}`;
-      }
-
-      const response = await api.get(url);
+      const fieldsParam =
+        fields.length > 0 ? `&fields=${fields.join(",")}` : "";
+      const response = await api.get(`/countries/v5?q=code:${codes.join(",")}${fieldsParam}`);
       return response.data;
     } catch (error) {
       return handleApiError(error);
@@ -192,13 +167,9 @@ const CountriesService = {
     try {
       if (!capital) throw new Error("Capital name is required");
 
-      let url = `/capital/${encodeURIComponent(capital)}`;
-
-      if (fields.length > 0) {
-        url += `?fields=${fields.join(",")}`;
-      }
-
-      const response = await api.get(url);
+      const fieldsParam =
+        fields.length > 0 ? `&fields=${fields.join(",")}` : "";
+      const response = await api.get(`/countries/v5?q=capital:${encodeURIComponent(capital)}${fieldsParam}`);
       return response.data;
     } catch (error) {
       return handleApiError(error);
@@ -215,13 +186,9 @@ const CountriesService = {
     try {
       if (!language) throw new Error("Language is required");
 
-      let url = `/lang/${encodeURIComponent(language)}`;
-
-      if (fields.length > 0) {
-        url += `?fields=${fields.join(",")}`;
-      }
-
-      const response = await api.get(url);
+      const fieldsParam =
+        fields.length > 0 ? `&fields=${fields.join(",")}` : "";
+      const response = await api.get(`/countries/v5?q=language:${encodeURIComponent(language)}${fieldsParam}`);
       return response.data;
     } catch (error) {
       return handleApiError(error);
