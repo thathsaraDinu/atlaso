@@ -74,7 +74,13 @@ VITE_FIREBASE_APP_ID=your_app_id
 VITE_REST_COUNTRIES_API_KEY=your_rest_countries_api_key
 ```
 
-**Note**: You need to obtain an API key from [REST Countries API](https://restcountries.com/) to access the v5 endpoint. The API uses bearer token authentication.
+**Important CORS Configuration**: The REST Countries API v5 requires you to add allowed hostnames for your API key to work from browser-side requests. You must add the following hostnames to your API key's allowed hostnames on the [REST Countries API Keys page](https://restcountries.com/):
+
+- **Development**: `localhost` (for local development)
+- **Production**: `atlaso.vercel.app` (for the live production site)
+- **Development**: `atlaso-dev.vercel.app` (for the development environment)
+
+Enter hostnames only, without protocol, port, or path (e.g., `localhost`, `atlaso.vercel.app`).
 
 ### 4️⃣ Start the Development Server
 ```bash

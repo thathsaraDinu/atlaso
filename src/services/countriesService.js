@@ -5,6 +5,45 @@ import axios from "axios";
 const API_BASE_URL = "https://api.restcountries.com";
 const API_KEY = import.meta.env.VITE_REST_COUNTRIES_API_KEY;
 
+// Transform v5 API response to v3-compatible format
+const transformV5ToV3 = (country) => {
+  if (!country) return null;
+  
+  return {
+    name: {
+      common: country.names?.common || "",
+      official: country.names?.official || ""
+    },
+    flags: {
+      svg: country.flag?.url_svg || "",
+      png: country.flag?.url_png || "",
+      alt: country.flag?.description || ""
+    },
+    cca2: country.codes?.alpha_2 || "",
+    cca3: country.codes?.alpha_3 || "",
+    region: country.region || "",
+    subregion: country.subregion || "",
+    population: country.population || 0,
+    capital: country.capitals?.map(c => c.name) || [],
+    area: country.area?.kilometers || 0,
+    languages: country.languages?.reduce((acc, lang) => {
+      acc[lang.iso639_1 || lang.iso639_2b || lang.name] = lang.name;
+      return acc;
+    }, {}) || {},
+    currencies: country.currencies?.reduce((acc, curr) => {
+      acc[curr.code] = {
+        name: curr.name,
+        symbol: curr.symbol
+      };
+      return acc;
+    }, {}) || {},
+    maps: {
+      googleMaps: country.links?.google_maps || "",
+      openStreetMaps: country.links?.open_street_maps || ""
+    }
+  };
+};
+
 // Best 10 fields for optimal API response (API limit)
 const DEFAULT_FIELDS = [
   "name",       // Country names (common, official)
@@ -50,7 +89,10 @@ const CountriesService = {
       const fieldsParam =
         fields.length > 0 ? `&fields=${fields.join(",")}` : "";
       const response = await api.get(`/countries/v5?q=all${fieldsParam}`);
-      return response.data;
+      // Handle v5 API response structure: { data: { objects: [...], meta: {...} } }
+      const countries = response.data.data?.objects || response.data.data || response.data || [];
+      // Transform v5 format to v3-compatible format
+      return countries.map(transformV5ToV3).filter(Boolean);
     } catch (error) {
       return handleApiError(error);
     }
@@ -74,7 +116,8 @@ const CountriesService = {
       const fieldsParam =
         fields.length > 0 ? `&fields=${fields.join(",")}` : "";
       const response = await api.get(`/countries/v5?q=${encodeURIComponent(name)}${fieldsParam}`);
-      return response.data;
+      const countries = response.data.data?.objects || response.data.data || response.data || [];
+      return countries.map(transformV5ToV3).filter(Boolean);
     } catch (error) {
       return handleApiError(error);
     }
@@ -93,7 +136,8 @@ const CountriesService = {
       const fieldsParam =
         fields.length > 0 ? `&fields=${fields.join(",")}` : "";
       const response = await api.get(`/countries/v5?q=region:${encodeURIComponent(region)}${fieldsParam}`);
-      return response.data;
+      const countries = response.data.data?.objects || response.data.data || response.data || [];
+      return countries.map(transformV5ToV3).filter(Boolean);
     } catch (error) {
       return handleApiError(error);
     }
@@ -112,7 +156,8 @@ const CountriesService = {
       const fieldsParam =
         fields.length > 0 ? `&fields=${fields.join(",")}` : "";
       const response = await api.get(`/countries/v5?q=currency:${encodeURIComponent(currency)}${fieldsParam}`);
-      return response.data;
+      const countries = response.data.data?.objects || response.data.data || response.data || [];
+      return countries.map(transformV5ToV3).filter(Boolean);
     } catch (error) {
       return handleApiError(error);
     }
@@ -131,7 +176,9 @@ const CountriesService = {
       const fieldsParam =
         fields.length > 0 ? `&fields=${fields.join(",")}` : "";
       const response = await api.get(`/countries/v5?q=code:${encodeURIComponent(code)}${fieldsParam}`);
-      return response.data;
+      const data = response.data.data?.objects || response.data.data || response.data;
+      const countries = Array.isArray(data) ? data : (data ? [data] : []);
+      return countries.map(transformV5ToV3).filter(Boolean);
     } catch (error) {
       return handleApiError(error);
     }
@@ -151,7 +198,8 @@ const CountriesService = {
       const fieldsParam =
         fields.length > 0 ? `&fields=${fields.join(",")}` : "";
       const response = await api.get(`/countries/v5?q=code:${codes.join(",")}${fieldsParam}`);
-      return response.data;
+      const countries = response.data.data?.objects || response.data.data || response.data || [];
+      return countries.map(transformV5ToV3).filter(Boolean);
     } catch (error) {
       return handleApiError(error);
     }
@@ -170,7 +218,8 @@ const CountriesService = {
       const fieldsParam =
         fields.length > 0 ? `&fields=${fields.join(",")}` : "";
       const response = await api.get(`/countries/v5?q=capital:${encodeURIComponent(capital)}${fieldsParam}`);
-      return response.data;
+      const countries = response.data.data?.objects || response.data.data || response.data || [];
+      return countries.map(transformV5ToV3).filter(Boolean);
     } catch (error) {
       return handleApiError(error);
     }
@@ -189,7 +238,8 @@ const CountriesService = {
       const fieldsParam =
         fields.length > 0 ? `&fields=${fields.join(",")}` : "";
       const response = await api.get(`/countries/v5?q=language:${encodeURIComponent(language)}${fieldsParam}`);
-      return response.data;
+      const countries = response.data.data?.objects || response.data.data || response.data || [];
+      return countries.map(transformV5ToV3).filter(Boolean);
     } catch (error) {
       return handleApiError(error);
     }

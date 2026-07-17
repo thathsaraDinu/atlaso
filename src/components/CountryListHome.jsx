@@ -33,58 +33,42 @@ export function CountryList({ searchTerm }) {
     }
   }, []);
 
-  useEffect(() => {
-    fetchCountries();
-  }, [fetchCountries]);
-
-  // handle filtering by region
-  useEffect(() => {
-    const fetchCountriesByRegion = async () => {
-      try {
-        setLoading(true);
-        const response = await CountriesService.getCountriesByRegion(
-          selectedRegion
-        );
-        setCountries(response);
-        setLoading(false);
-      } catch (error) {
-        setLoading(false);
-        toast.error("Error fetching countries by region: " + error);
-      }
-    };
-
-    if (selectedRegion) {
-      fetchCountriesByRegion();
-    } else {
-      // If no region is selected, fetch all countries again
-      fetchCountries();
+  const fetchCountriesByRegion = useCallback(async (region) => {
+    try {
+      setLoading(true);
+      const response = await CountriesService.getCountriesByRegion(region);
+      setCountries(response);
+      setLoading(false);
+    } catch (error) {
+      setLoading(false);
+      toast.error("Error fetching countries by region: " + error);
     }
-  }, [selectedRegion, fetchCountries]);
+  }, []);
 
-  // handle search term
+  const fetchCountriesBySearchTerm = useCallback(async (term) => {
+    try {
+      setLoading(true);
+      const response = await CountriesService.getCountriesByName(term);
+      setCountries(response);
+      setLoading(false);
+    } catch (error) {
+      setLoading(false);
+      toast.error("Error fetching countries by search term: " + error);
+    }
+  }, []);
+
+  // Single effect to handle all data fetching scenarios
   useEffect(() => {
+    // Priority: search term > region > all countries
     if (searchTerm) {
       window.scrollTo({ top: window.innerHeight - 40, behavior: "smooth" });
-      const fetchCountriesBySearchTerm = async () => {
-        try {
-          setLoading(true);
-          const response = await CountriesService.getCountriesByName(
-            searchTerm
-          );
-          setCountries(response);
-          setLoading(false);
-        } catch (error) {
-          setLoading(false);
-          toast.error("Error fetching countries by search term: " + error);
-        }
-      };
-
-      fetchCountriesBySearchTerm();
+      fetchCountriesBySearchTerm(searchTerm);
+    } else if (selectedRegion) {
+      fetchCountriesByRegion(selectedRegion);
     } else {
-      // If no search term is provided, fetch all countries again
       fetchCountries();
     }
-  }, [searchTerm, fetchCountries]);
+  }, [searchTerm, selectedRegion, fetchCountries, fetchCountriesByRegion, fetchCountriesBySearchTerm]);
 
   // handle sorting
   const handleSort = (value) => {
